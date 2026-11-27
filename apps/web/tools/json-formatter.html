@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en-US">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>JSON Formatter, Validator & AI Token Budget Inspector | ContextForge</title>
+  <meta name="description" content="Pretty-print, validate, minify, inspect schema keys, and measure LLM token cost for API responses and JSON datasets locally." />
+  <link rel="canonical" href="https://waterdolphinkiller.github.io/ai-context-workbench/json-formatter" />
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="en_US" />
+  <meta property="og:title" content="Json Formatter | ContextForge" />
+  <meta property="og:url" content="https://waterdolphinkiller.github.io/ai-context-workbench/json-formatter" />
+  <meta property="og:image" content="https://waterdolphinkiller.github.io/ai-context-workbench/og-preview.svg" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="stylesheet" href="/styles.css" />
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "JSON Formatter, Validator & AI Token Budget Inspector", "applicationCategory": "DeveloperApplication", "operatingSystem": "Web, macOS, Linux, Windows", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "description": "Pretty-print, validate, minify, inspect schema keys, and measure LLM token cost for API responses and JSON datasets locally."}</script>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="/"><span class="brand-mark">CF</span><span>ContextForge</span><span class="brand-tag">Local-First</span></a>
+    <div class="topbar-controls">
+      <a class="btn btn-sm btn-primary" href="/">Open Full Workbench</a>
+    </div>
+  </header>
+  <main class="home-shell">
+    <div class="hero-eyebrow">STANDALONE LOCAL TOOL · AI CONTEXT WORKBENCH</div>
+    <h1 class="hero-title" style="font-size:32px;">JSON Formatter & Validator — Ready for AI Context</h1>
+    <p class="hero-sub">Pretty-print, validate, minify, inspect schema keys, and measure LLM token cost for API responses and JSON datasets locally.</p>
+    <script src="/tools/tool-engine.js"></script>
+    
+        <div class="card">
+          <h4>JSON Formatter, Validator &amp; Token Inspector</h4>
+          <textarea id="toolInput" class="textarea">{"project":"ContextForge","version":"1.0.0","local_first":true,"parsers":["markitdown","docling","native"]}</textarea>
+          <div style="display:flex;gap:8px;margin:10px 0;">
+            <button class="btn btn-primary" id="btnPretty">Format &amp; Validate</button>
+            <button class="btn btn-sm" id="btnMinify">Minify (Save Tokens)</button>
+            <button class="btn btn-sm" id="btnDownloadOut">Download .json</button>
+          </div>
+          <div id="jsonStatus" class="mono" style="font-size:12px;margin-bottom:8px;"></div>
+          <textarea id="toolOutput" class="textarea">{
+  "project": "ContextForge",
+  "version": "1.0.0",
+  "local_first": true,
+  "parsers": [
+    "markitdown",
+    "docling",
+    "native"
+  ]
+}</textarea>
+        </div>
+        <script>
+          function runJson(indent) {
+            try {
+              const obj = JSON.parse(document.getElementById('toolInput').value);
+              const out = JSON.stringify(obj, null, indent);
+              document.getElementById('toolOutput').value = out;
+              document.getElementById('jsonStatus').textContent = 'Valid JSON · ' + ContextForgeTool.estimateTokens(out) + ' est. tokens · Keys: ' + (typeof obj === 'object' && obj ? Object.keys(obj).slice(0, 8).join(', ') : typeof obj);
+            } catch (e) {
+              document.getElementById('jsonStatus').textContent = 'Invalid JSON: ' + e.message;
+            }
+          }
+          document.getElementById('btnPretty').onclick = () => runJson(2);
+          document.getElementById('btnMinify').onclick = () => runJson(0);
+          document.getElementById('btnDownloadOut').onclick = () => ContextForgeTool.downloadText('formatted.json', document.getElementById('toolOutput').value, 'application/json');
+        </script>
+    <section class="sample-grid" style="margin-top:24px;">
+      <div class="card"><h4>AI Workflow Use Case</h4><p style="margin:0;color:var(--ink-secondary);">Cleaning noisy API responses, validating payloads, and checking JSON token cost before pasting into an LLM.</p></div>
+      <div class="card"><h4>Privacy &amp; Local-First Guarantee</h4><p style="margin:0;color:var(--ink-secondary);">Files stay on your machine. Remote AI calls are off by default, and exports automatically redact detected API keys.</p></div>
+    </section>
+    <section style="margin-top:24px;">
+      <h3 style="font-size:16px;">Frequently Asked Questions</h3>
+      <div class="card"><h4>Does my JSON leave my browser?</h4><p style="margin:0;color:var(--ink-secondary);">Never. Validation, formatting, and key extraction execute 100% locally in your browser.</p></div>
+<div class="card"><h4>Can I strip empty keys or measure token savings?</h4><p style="margin:0;color:var(--ink-secondary);">Yes — compare formatted vs minified token counts instantly.</p></div>
+    </section>
+    <section class="tools-strip">
+      <h3>Related ContextForge Tools</h3>
+      <div class="tools-links"><a class="tool-chip" href="/pdf-to-markdown">Pdf To Markdown</a>
+<a class="tool-chip" href="/pdf-to-text">Pdf To Text</a>
+<a class="tool-chip" href="/url-to-markdown">Url To Markdown</a>
+<a class="tool-chip" href="/website-to-markdown">Website To Markdown</a>
+<a class="tool-chip" href="/youtube-transcript-generator">Youtube Transcript Generator</a>
+<a class="tool-chip" href="/llm-token-counter">Llm Token Counter</a>
+<a class="tool-chip" href="/json-formatter">Json Formatter</a>
+<a class="tool-chip" href="/text-chunker">Text Chunker</a>
+<a class="tool-chip" href="/docx-to-markdown">Docx To Markdown</a>
+<a class="tool-chip" href="/markdown-to-pdf">Markdown To Pdf</a></div>
+    </section>
+  </main>
+</body>
+</html>

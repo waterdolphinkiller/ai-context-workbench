@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 420" width="1200" height="420">
+  <rect width="1200" height="420" rx="16" fill="#F5F3EE"/>
+  <rect x="24" y="24" width="1152" height="372" rx="12" fill="#FCFBF8" stroke="#DCD6CA" stroke-width="1.5"/>
+  <text x="56" y="70" font-family="Georgia, serif" font-size="28" font-weight="700" fill="#17191D">AI Context Workbench (ContextForge) — Local-First Pipeline</text>
+  <text x="56" y="96" font-family="monospace" font-size="13" fill="#0F6B54">UNIFIED CONTENT IR · 100% PROVENANCE · O(N) SIMHASH-LSH · SQLITE WAL+FTS5 · 9-TOOL MCP</text>
+
+  <!-- 5 Stage Boxes -->
+  <g font-family="system-ui, sans-serif">
+    <rect x="56" y="130" width="195" height="150" rx="10" fill="#FFFFFF" stroke="#C2B9A7" stroke-width="1.5"/>
+    <text x="72" y="156" font-family="monospace" font-size="11" fill="#0F6B54" font-weight="700">01 · INBOX</text>
+    <text x="72" y="182" font-size="16" font-weight="700" fill="#17191D">Multi-Source</text>
+    <text x="72" y="206" font-size="12" fill="#4A4F59">PDF · DOCX · XLSX · PPTX</text>
+    <text x="72" y="226" font-size="12" fill="#4A4F59">CSV (O(1) Stream) · JSON</text>
+    <text x="72" y="246" font-size="12" fill="#4A4F59">URLs · YouTube · Repos</text>
+    <text x="72" y="266" font-size="11" fill="#0F6B54">GBK/UTF-16 + SSRF Guard</text>
+
+    <path d="M251 205 L278 205" stroke="#0F6B54" stroke-width="2" marker-end="url(#arrow)"/>
+
+    <rect x="278" y="130" width="195" height="150" rx="10" fill="#FFFFFF" stroke="#C2B9A7" stroke-width="1.5"/>
+    <text x="294" y="156" font-family="monospace" font-size="11" fill="#0F6B54" font-weight="700">02 · PARSE &amp; VERIFY</text>
+    <text x="294" y="182" font-size="16" font-weight="700" fill="#17191D">Multi-Parser IR</text>
+    <text x="294" y="206" font-size="12" fill="#4A4F59">Docling + MarkItDown</text>
+    <text x="294" y="226" font-size="12" fill="#4A4F59">10-Point Quality Card</text>
+    <text x="294" y="246" font-size="12" fill="#4A4F59">Header/Footer Strip</text>
+    <text x="294" y="266" font-size="11" fill="#0F6B54">Page/Slide/Line Locators</text>
+
+    <path d="M473 205 L500 205" stroke="#0F6B54" stroke-width="2"/>
+
+    <rect x="500" y="130" width="195" height="150" rx="10" fill="#FFFFFF" stroke="#C2B9A7" stroke-width="1.5"/>
+    <text x="516" y="156" font-family="monospace" font-size="11" fill="#0F6B54" font-weight="700">03 · CLEAN &amp; AUDIT</text>
+    <text x="516" y="182" font-size="16" font-weight="700" fill="#17191D">Dedup &amp; Conflicts</text>
+    <text x="516" y="206" font-size="12" fill="#4A4F59">O(N) SimHash + LSH</text>
+    <text x="516" y="226" font-size="12" fill="#4A4F59">ZH + EN Price Conflicts</text>
+    <text x="516" y="246" font-size="12" fill="#4A4F59">Version Snapshots &amp; Diff</text>
+    <text x="516" y="266" font-size="11" fill="#0F6B54">Secret &amp; JWT Redaction</text>
+
+    <path d="M695 205 L722 205" stroke="#0F6B54" stroke-width="2"/>
+
+    <rect x="722" y="130" width="195" height="150" rx="10" fill="#FFFFFF" stroke="#C2B9A7" stroke-width="1.5"/>
+    <text x="738" y="156" font-family="monospace" font-size="11" fill="#0F6B54" font-weight="700">04 · OPTIMIZE</text>
+    <text x="738" y="182" font-size="16" font-weight="700" fill="#17191D">Budget &amp; Lab</text>
+    <text x="738" y="206" font-size="12" fill="#4A4F59">Model-Aware Budgets</text>
+    <text x="738" y="226" font-size="12" fill="#4A4F59">Recursive Overlap Split</text>
+    <text x="738" y="246" font-size="12" fill="#4A4F59">7 Compression Strategies</text>
+    <text x="738" y="266" font-size="11" fill="#0F6B54">Full Pack Always Preserved</text>
+
+    <path d="M917 205 L944 205" stroke="#0F6B54" stroke-width="2"/>
+
+    <rect x="944" y="130" width="200" height="150" rx="10" fill="#17191D" stroke="#17191D" stroke-width="1.5"/>
+    <text x="960" y="156" font-family="monospace" font-size="11" fill="#6EE7B7" font-weight="700">05 · DELIVER</text>
+    <text x="960" y="182" font-size="16" font-weight="700" fill="#FFFFFF">Context Pack</text>
+    <text x="960" y="206" font-size="12" fill="#D1D5DB">ZIP · MD · JSONL · CSV</text>
+    <text x="960" y="226" font-size="12" fill="#D1D5DB">9-Tool Read-Only MCP</text>
+    <text x="960" y="246" font-size="12" fill="#D1D5DB">POST /api/ai/context-query</text>
+    <text x="960" y="266" font-size="11" fill="#6EE7B7">Claude · GPT · Gemini · Cursor</text>
+  </g>
+
+  <rect x="56" y="310" width="1088" height="54" rx="8" fill="#E6F4EF" stroke="#0F6B54" stroke-width="1"/>
+  <text x="76" y="342" font-family="monospace" font-size="13" fill="#0A5240" font-weight="600">
+    BENCHMARKS (v2.3.0): 100p PDF 298ms · 500k CSV 189ms · 10k Dedup 1.87s · Cancel 0.20ms · Provenance 100%
+  </text>
+</svg>

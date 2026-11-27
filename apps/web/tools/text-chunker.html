@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en-US">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Structural Text & Markdown Chunker for RAG & LLMs | ContextForge</title>
+  <meta name="description" content="Split long documents into clean, token-bounded chunks with index labels and instant JSONL export for RAG and LLM pipelines." />
+  <link rel="canonical" href="https://waterdolphinkiller.github.io/ai-context-workbench/text-chunker" />
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="en_US" />
+  <meta property="og:title" content="Text Chunker | ContextForge" />
+  <meta property="og:url" content="https://waterdolphinkiller.github.io/ai-context-workbench/text-chunker" />
+  <meta property="og:image" content="https://waterdolphinkiller.github.io/ai-context-workbench/og-preview.svg" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="stylesheet" href="/styles.css" />
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Structural Text & Markdown Chunker for RAG & LLMs", "applicationCategory": "DeveloperApplication", "operatingSystem": "Web, macOS, Linux, Windows", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "description": "Split long documents into clean, token-bounded chunks with index labels and instant JSONL export for RAG and LLM pipelines."}</script>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="/"><span class="brand-mark">CF</span><span>ContextForge</span><span class="brand-tag">Local-First</span></a>
+    <div class="topbar-controls">
+      <a class="btn btn-sm btn-primary" href="/">Open Full Workbench</a>
+    </div>
+  </header>
+  <main class="home-shell">
+    <div class="hero-eyebrow">STANDALONE LOCAL TOOL · AI CONTEXT WORKBENCH</div>
+    <h1 class="hero-title" style="font-size:32px;">Text & Markdown Chunker — Token-Bounded Splitting</h1>
+    <p class="hero-sub">Split long documents into clean, token-bounded chunks with index labels and instant JSONL export for RAG and LLM pipelines.</p>
+    <script src="/tools/tool-engine.js"></script>
+    
+        <div class="card">
+          <h4>Structural Text &amp; Markdown Chunker</h4>
+          <div style="display:flex;gap:8px;align-items:center;margin-bottom:8px;">
+            <label style="font-size:12.5px;">Max Tokens / Chunk <input id="chunkMax" type="number" value="200" class="input" style="width:110px;display:inline-block;" /></label>
+            <button class="btn btn-primary" id="btnChunk">Split into Chunks</button>
+            <button class="btn btn-sm" id="btnExportJsonl">Export JSONL</button>
+          </div>
+          <textarea id="toolInput" class="textarea"># Section 1: Overview
+ContextForge prepares local-first context packs with full provenance.
+
+# Section 2: Security
+All external URLs are checked against SSRF rules and secrets are redacted before export.</textarea>
+          <div id="chunkOut" style="margin-top:12px;"></div>
+        </div>
+        <script>
+          let lastChunks = [];
+          function doChunk() {
+            const maxT = Math.max(20, Number(document.getElementById('chunkMax').value) || 200);
+            lastChunks = ContextForgeTool.chunkText(document.getElementById('toolInput').value, maxT);
+            document.getElementById('chunkOut').innerHTML = lastChunks.map(c =>
+              '<div class="chunk-card"><div class="chunk-head"><strong>chunk-' + String(c.index).padStart(4, '0') + '</strong><span>' + c.tokens + ' est. tokens</span></div><div class="chunk-body">' + c.text.replace(/</g, '&lt;') + '</div></div>'
+            ).join('');
+          }
+          document.getElementById('btnChunk').onclick = doChunk;
+          document.getElementById('btnExportJsonl').onclick = () => ContextForgeTool.downloadText('chunks.jsonl', lastChunks.map(c => JSON.stringify(c)).join('\n'));
+          doChunk();
+        </script>
+    <section class="sample-grid" style="margin-top:24px;">
+      <div class="card"><h4>AI Workflow Use Case</h4><p style="margin:0;color:var(--ink-secondary);">Testing chunk boundaries before indexing into vector databases, SQLite FTS5, or MCP servers.</p></div>
+      <div class="card"><h4>Privacy &amp; Local-First Guarantee</h4><p style="margin:0;color:var(--ink-secondary);">Files stay on your machine. Remote AI calls are off by default, and exports automatically redact detected API keys.</p></div>
+    </section>
+    <section style="margin-top:24px;">
+      <h3 style="font-size:16px;">Frequently Asked Questions</h3>
+      <div class="card"><h4>Does chunking split mid-paragraph?</h4><p style="margin:0;color:var(--ink-secondary);">No. Structural chunking respects paragraph and heading boundaries whenever possible.</p></div>
+<div class="card"><h4>Can I export chunks as JSONL?</h4><p style="margin:0;color:var(--ink-secondary);">Yes — click Export JSONL right below the chunk preview.</p></div>
+    </section>
+    <section class="tools-strip">
+      <h3>Related ContextForge Tools</h3>
+      <div class="tools-links"><a class="tool-chip" href="/pdf-to-markdown">Pdf To Markdown</a>
+<a class="tool-chip" href="/pdf-to-text">Pdf To Text</a>
+<a class="tool-chip" href="/url-to-markdown">Url To Markdown</a>
+<a class="tool-chip" href="/website-to-markdown">Website To Markdown</a>
+<a class="tool-chip" href="/youtube-transcript-generator">Youtube Transcript Generator</a>
+<a class="tool-chip" href="/llm-token-counter">Llm Token Counter</a>
+<a class="tool-chip" href="/json-formatter">Json Formatter</a>
+<a class="tool-chip" href="/text-chunker">Text Chunker</a>
+<a class="tool-chip" href="/docx-to-markdown">Docx To Markdown</a>
+<a class="tool-chip" href="/markdown-to-pdf">Markdown To Pdf</a></div>
+    </section>
+  </main>
+</body>
+</html>

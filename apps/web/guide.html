@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en-US">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Complete Guide &amp; FAQ — AI Context Workbench (ContextForge)</title>
+  <meta name="description" content="Step-by-step guide, real-world story, benchmarks, MCP setup, and detailed FAQ for preparing clean, citation-backed, private AI Context Packs with ContextForge." />
+  <link rel="canonical" href="https://waterdolphinkiller.github.io/ai-context-workbench/guide" />
+  <meta property="og:type" content="article" />
+  <meta property="og:locale" content="en_US" />
+  <meta property="og:title" content="Complete Guide &amp; FAQ — AI Context Workbench (ContextForge)" />
+  <meta property="og:description" content="Learn how to prepare clean, traceable, token-budgeted AI Context Packs locally without leaking API keys or SSNs." />
+  <meta property="og:url" content="https://waterdolphinkiller.github.io/ai-context-workbench/guide" />
+  <meta property="og:image" content="https://waterdolphinkiller.github.io/ai-context-workbench/og-preview.svg" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="stylesheet" href="/styles.css" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "HowTo",
+    "name": "How to Prepare a Clean, Citation-Backed AI Context Pack Locally",
+    "description": "Turn PDFs, Word docs, spreadsheets, emails, webpages, and GitHub repositories into a verified Context Pack for ChatGPT, Claude, Gemini, Cursor, or Ollama.",
+    "step": [
+      {"@type": "HowToStep", "name": "Add your sources", "text": "Drag and drop PDFs, Office files, emails, or press Ctrl+V / Cmd+V anywhere to paste a public GitHub repository URL or webpage."},
+      {"@type": "HowToStep", "name": "Audit quality and conflicts", "text": "Review the 10-point Extraction Quality Scorecard, cross-document price or metric conflicts, and duplicate blocks."},
+      {"@type": "HowToStep", "name": "Fit your model token budget", "text": "Pick Claude Sonnet 5.5, GPT-6.2, Gemini 4 Neon, or Local Ollama (8K/32K) and optionally enable AST Code Skeleton or non-destructive compression."},
+      {"@type": "HowToStep", "name": "Copy, export, or connect via MCP", "text": "Click Copy Clean Markdown or Copy Prompt XML (with secrets and US SSNs automatically scrubbed), export a .zip Context Pack, or connect Cursor/Claude Code via MCP."}
+    ]
+  }
+  </script>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="/"><span class="brand-mark">CF</span><span>ContextForge</span><span class="brand-tag">Guide &amp; FAQ</span></a>
+    <div class="topbar-controls">
+      <a class="btn btn-sm" href="/llms.txt">llms.txt</a>
+      <a class="btn btn-sm btn-primary" href="/">Open Studio →</a>
+    </div>
+  </header>
+
+  <main class="home-shell">
+    <div class="hero-eyebrow">FIELD MANUAL · LOCAL-FIRST CONTEXT ENGINEERING</div>
+    <h1 class="hero-title">The Last Mile Before Your Prompt.</h1>
+    <p class="hero-sub">
+      Why smart AI models still give sloppy answers when fed raw files — and how ContextForge turns messy real-world documents into clean, verifiable, private Context Packs in seconds.
+    </p>
+
+    <article class="card" style="padding: 22px;">
+      <h2 style="margin-top:0;font-family:var(--serif);font-size:22px;">The Story: Why We Built ContextForge</h2>
+      <p>It usually happens on a Tuesday evening. You have a 50-page financial PDF, a live pricing page that quietly changed from <strong>$49/mo to $59/mo</strong>, three client <code>.eml</code> threads, a 100,000-row CSV export, and a GitHub repository. You just want Claude or ChatGPT to give you one accurate, grounded memo.</p>
+      <p>Instead, you spend 40 minutes fighting copy-paste formatting. Repeated PDF headers eat 10% of your context window. Duplicate disclaimers confuse the model. Worst of all, buried on page 34 of an appendix is an old API key or a customer Social Security Number you almost uploaded to a cloud chat window.</p>
+      <p style="margin-bottom:0;"><strong>ContextForge exists to own that exact step.</strong> It is not another chatbot, and it is not a one-off PDF converter. It is a local-first preparation studio that sits upstream of every AI you use — cleaning, verifying, deduplicating, scrubbing secrets, and attaching exact page/line/timestamp provenance before a single token reaches a model.</p>
+    </article>
+
+    <section class="sample-grid">
+      <div class="card">
+        <div class="badge badge-pass" style="margin-bottom:6px;">Step 1</div>
+        <h4>Drop, Paste, or Watch</h4>
+        <p>Drag in PDFs, DOCX, XLSX, PPTX, CSV/TSV, JSONL, EML/MBOX, EPUB, RTF, or ZIP bundles. Press <code>⌘V / Ctrl+V</code> anywhere to ingest a GitHub URL, webpage, or text snippet — or run <code>contextforge watch</code> on a live folder.</p>
+      </div>
+      <div class="card">
+        <div class="badge badge-pass" style="margin-bottom:6px;">Step 2</div>
+        <h4>Inspect, Don't Guess</h4>
+        <p>Every source gets a transparent 10-point Extraction Quality Scorecard (empty pages, table column integrity, encoding check, SPA detection). Click any PDF chunk to view the original PDF page side-by-side.</p>
+      </div>
+      <div class="card">
+        <div class="badge badge-pass" style="margin-bottom:6px;">Step 3</div>
+        <h4>Copy, Export, or Serve MCP</h4>
+        <p>Copy secret-scrubbed Markdown (ChatGPT/Gemini) or XML (Claude/Cursor) in 1 click, download a portable <code>.zip</code> Context Pack, or connect Cursor and Claude Code directly to the 9-tool read-only MCP server.</p>
+      </div>
+    </section>
+
+    <section style="margin-top:28px;">
+      <h2 style="font-family:var(--serif);font-size:24px;margin-bottom:12px;">Frequently Asked Questions</h2>
+
+      <div class="card"><h4>1. Does ContextForge upload my files to OpenAI, Anthropic, or any third-party cloud?</h4><p style="margin:0;color:var(--ink-secondary);">No. ContextForge is local-first by architecture. All document parsing, deduplication, conflict detection, secret/SSN scrubbing, and SQLite FTS5 indexing happen strictly on your own machine. External network requests occur only when you explicitly ask to fetch a public URL or public GitHub repository, and every hop is guarded against SSRF.</p></div>
+
+      <div class="card"><h4>2. What sensitive data does ContextForge scrub automatically before export?</h4><p style="margin:0;color:var(--ink-secondary);">Before copying to clipboard or exporting a Context Pack, ContextForge automatically redacts OpenAI/Anthropic/AWS/Google/Stripe/Slack/GitHub API keys, JWT tokens, Postgres/MySQL/MongoDB/Redis connection strings with passwords, <code>.env</code> secret assignments, RSA/OpenSSH private keys, and US Social Security Numbers (<code>XXX-XX-XXXX</code>).</p></div>
+
+      <div class="card"><h4>3. How is this different from just dragging files into ChatGPT, Claude, or NotebookLM?</h4><p style="margin:0;color:var(--ink-secondary);">Uploading raw files into a single chat locks your work inside one vendor session with no visibility into broken tables, repeated headers, cross-document contradictions, or leaked credentials. ContextForge builds a portable, versioned, citation-backed Context Pack you can inspect first and reuse across ChatGPT, Claude, Gemini, Cursor, and local Ollama models.</p></div>
+
+      <div class="card"><h4>4. Can I use ContextForge without installing Python or touching a terminal?</h4><p style="margin:0;color:var(--ink-secondary);">Yes. Download the native double-click <code>ContextForge-macOS.dmg</code> or <code>ContextForge-Windows.exe</code> from GitHub Releases. Double-clicking starts the local engine in the background and opens the studio in your default browser automatically. You can also test the Browser Demo and client-side tools directly online.</p></div>
+
+      <div class="card"><h4>5. How does GitHub repository packing + AST Code Skeleton mode work?</h4><p style="margin:0;color:var(--ink-secondary);">Paste any public <code>https://github.com/owner/repo</code> URL (or point to a local folder). ContextForge respects <code>.gitignore</code>, skips binary blobs, indexes files with line-range provenance, and offers an AST Code Skeleton stage that keeps typed function/class signatures and docstrings while replacing bodies with <code>...</code> — typically saving 55–75% of codebase tokens.</p></div>
+
+      <div class="card"><h4>6. How does ContextForge connect to Cursor and Claude Code?</h4><p style="margin:0;color:var(--ink-secondary);">Run <code>contextforge mcp --db /path/to/workbench.db</code> in your MCP config. It exposes 9 read-only JSON-RPC 2.0 tools (including <code>search_context</code>, <code>get_source_location</code>, and <code>compare_context_versions</code>) with strict project allowlisting and bounded responses so agents never overflow their context window.</p></div>
+
+      <div class="card"><h4>7. Are token counts exact for every LLM?</h4><p style="margin:0;color:var(--ink-secondary);">We never fake exactness. OpenAI profiles use exact BPE when <code>tiktoken</code> is installed; Anthropic, Gemini, and Llama/Ollama profiles use calibrated multilingual estimates and explicitly disclose that they are estimates right inside the Token Budget inspector and exported manifest.</p></div>
+
+      <div class="card"><h4>8. What happens if I drop a scanned PDF, broken file, or JS-only webpage?</h4><p style="margin:0;color:var(--ink-secondary);">ContextForge never crashes or silently returns empty output. Scanned PDFs trigger an explicit <code>ocr_status: recommended</code> flag (use optional <code>Dockerfile.full</code> with IBM Docling + Tesseract OCR for full vision OCR); corrupted files record transparent error diagnostics; JS-rendered SPA shells warn you to use a headless browser extractor.</p></div>
+    </section>
+
+    <section class="tools-strip">
+      <h3>Explore Standalone Local Tools</h3>
+      <div class="tools-links">
+        <a class="tool-chip" href="/pdf-to-markdown">PDF to Markdown</a>
+        <a class="tool-chip" href="/pdf-to-text">PDF to Text</a>
+        <a class="tool-chip" href="/url-to-markdown">URL to Markdown</a>
+        <a class="tool-chip" href="/website-to-markdown">Website to Markdown</a>
+        <a class="tool-chip" href="/youtube-transcript-generator">YouTube Transcript Generator</a>
+        <a class="tool-chip" href="/llm-token-counter">LLM Token Counter</a>
+        <a class="tool-chip" href="/json-formatter">JSON Formatter</a>
+        <a class="tool-chip" href="/text-chunker">Text Chunker</a>
+        <a class="tool-chip" href="/docx-to-markdown">DOCX to Markdown</a>
+        <a class="tool-chip" href="/markdown-to-pdf">Markdown to PDF</a>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

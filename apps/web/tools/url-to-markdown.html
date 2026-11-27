@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en-US">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>URL to Markdown Converter — SSRF-Safe Web Extractor | ContextForge</title>
+  <meta name="description" content="Convert any public webpage URL into clean, boilerplate-free Markdown with source URL, fetch timestamp, and heading provenance." />
+  <link rel="canonical" href="https://waterdolphinkiller.github.io/ai-context-workbench/url-to-markdown" />
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="en_US" />
+  <meta property="og:title" content="Url To Markdown | ContextForge" />
+  <meta property="og:url" content="https://waterdolphinkiller.github.io/ai-context-workbench/url-to-markdown" />
+  <meta property="og:image" content="https://waterdolphinkiller.github.io/ai-context-workbench/og-preview.svg" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="stylesheet" href="/styles.css" />
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "URL to Markdown Converter \u2014 SSRF-Safe Web Extractor", "applicationCategory": "DeveloperApplication", "operatingSystem": "Web, macOS, Linux, Windows", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "description": "Convert any public webpage URL into clean, boilerplate-free Markdown with source URL, fetch timestamp, and heading provenance."}</script>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="/"><span class="brand-mark">CF</span><span>ContextForge</span><span class="brand-tag">Local-First</span></a>
+    <div class="topbar-controls">
+      <a class="btn btn-sm btn-primary" href="/">Open Full Workbench</a>
+    </div>
+  </header>
+  <main class="home-shell">
+    <div class="hero-eyebrow">STANDALONE LOCAL TOOL · AI CONTEXT WORKBENCH</div>
+    <h1 class="hero-title" style="font-size:32px;">URL to Markdown — Clean Article Extraction for LLMs</h1>
+    <p class="hero-sub">Convert any public webpage URL into clean, boilerplate-free Markdown with source URL, fetch timestamp, and heading provenance.</p>
+    <script src="/tools/tool-engine.js"></script>
+    
+        <div class="card">
+          <h4>Extract Public URL to Clean Markdown</h4>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            <input id="toolUrl" class="input" style="flex:1;" placeholder="https://example.com/docs/context-engineering" />
+            <button class="btn btn-primary" id="btnRunTool">Extract URL</button>
+          </div>
+          <div id="toolStatus" class="mono" style="font-size:12px;color:var(--ink-muted);margin-top:8px;">SSRF protection enabled · Private IPs &amp; localhost blocked.</div>
+          <textarea id="toolOutput" class="textarea" style="margin-top:10px;min-height:200px;"># Context Engineering Guide
+
+- **Origin:** `https://example.com/docs/context-engineering`
+
+Clean article body with navigation, cookie banners, and footers stripped.</textarea>
+          <div style="display:flex;gap:8px;margin-top:10px;">
+            <button class="btn btn-sm" id="btnDownloadOut">Download Markdown</button>
+            <a class="btn btn-sm btn-ink" href="/">Combine Multiple URLs in Workbench →</a>
+          </div>
+        </div>
+        <script>
+          document.getElementById('btnRunTool').onclick = async () => {
+            const u = document.getElementById('toolUrl').value.trim();
+            if (!u) return alert('Enter an http(s) URL.');
+            document.getElementById('toolStatus').textContent = 'Fetching via SSRF-safe local extractor...';
+            try {
+              const res = await ContextForgeTool.convertUrlViaLocalApi(u);
+              document.getElementById('toolOutput').value = res.markdown;
+              document.getElementById('toolStatus').textContent = 'Extracted · ' + ContextForgeTool.estimateTokens(res.markdown) + ' est. tokens.';
+            } catch (e) {
+              document.getElementById('toolStatus').textContent = 'Notice: ' + e.message;
+            }
+          };
+          document.getElementById('btnDownloadOut').onclick = () => ContextForgeTool.downloadText('url-to-markdown-output.md', document.getElementById('toolOutput').value);
+        </script>
+    <section class="sample-grid" style="margin-top:24px;">
+      <div class="card"><h4>AI Workflow Use Case</h4><p style="margin:0;color:var(--ink-secondary);">Turning documentation pages, blog posts, and release notes into grounded LLM references with clickable source URLs.</p></div>
+      <div class="card"><h4>Privacy &amp; Local-First Guarantee</h4><p style="margin:0;color:var(--ink-secondary);">Files stay on your machine. Remote AI calls are off by default, and exports automatically redact detected API keys.</p></div>
+    </section>
+    <section style="margin-top:24px;">
+      <h3 style="font-size:16px;">Frequently Asked Questions</h3>
+      <div class="card"><h4>How does ContextForge prevent SSRF?</h4><p style="margin:0;color:var(--ink-secondary);">Every URL and HTTP redirect hop is validated against private IP ranges, loopback addresses, and cloud metadata endpoints.</p></div>
+<div class="card"><h4>Does it strip navigation menus and footers?</h4><p style="margin:0;color:var(--ink-secondary);">Yes. Semantic extraction focuses on <main>/<article> and strips <nav>, <footer>, <aside>, scripts, and cookie boilerplate.</p></div>
+    </section>
+    <section class="tools-strip">
+      <h3>Related ContextForge Tools</h3>
+      <div class="tools-links"><a class="tool-chip" href="/pdf-to-markdown">Pdf To Markdown</a>
+<a class="tool-chip" href="/pdf-to-text">Pdf To Text</a>
+<a class="tool-chip" href="/url-to-markdown">Url To Markdown</a>
+<a class="tool-chip" href="/website-to-markdown">Website To Markdown</a>
+<a class="tool-chip" href="/youtube-transcript-generator">Youtube Transcript Generator</a>
+<a class="tool-chip" href="/llm-token-counter">Llm Token Counter</a>
+<a class="tool-chip" href="/json-formatter">Json Formatter</a>
+<a class="tool-chip" href="/text-chunker">Text Chunker</a>
+<a class="tool-chip" href="/docx-to-markdown">Docx To Markdown</a>
+<a class="tool-chip" href="/markdown-to-pdf">Markdown To Pdf</a></div>
+    </section>
+  </main>
+</body>
+</html>

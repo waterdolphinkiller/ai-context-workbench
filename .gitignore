@@ -1,0 +1,13 @@
+__pycache__/
+*.py[cod]
+*.egg-info/
+dist/
+build/
+.venv/
+venv/
+.contextforge/
+*.db
+*.sqlite3
+.pytest_cache/
+.DS_Store
+fixtures/generated/

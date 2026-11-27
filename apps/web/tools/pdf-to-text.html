@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en-US">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PDF to Text Extractor — Local & Private | ContextForge</title>
+  <meta name="description" content="Extract clean UTF-8 text from searchable PDFs locally with empty-page detection, garbled character checks, and token count estimates." />
+  <link rel="canonical" href="https://waterdolphinkiller.github.io/ai-context-workbench/pdf-to-text" />
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="en_US" />
+  <meta property="og:title" content="Pdf To Text | ContextForge" />
+  <meta property="og:url" content="https://waterdolphinkiller.github.io/ai-context-workbench/pdf-to-text" />
+  <meta property="og:image" content="https://waterdolphinkiller.github.io/ai-context-workbench/og-preview.svg" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="stylesheet" href="/styles.css" />
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "PDF to Text Extractor \u2014 Local & Private", "applicationCategory": "DeveloperApplication", "operatingSystem": "Web, macOS, Linux, Windows", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "description": "Extract clean UTF-8 text from searchable PDFs locally with empty-page detection, garbled character checks, and token count estimates."}</script>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="/"><span class="brand-mark">CF</span><span>ContextForge</span><span class="brand-tag">Local-First</span></a>
+    <div class="topbar-controls">
+      <a class="btn btn-sm btn-primary" href="/">Open Full Workbench</a>
+    </div>
+  </header>
+  <main class="home-shell">
+    <div class="hero-eyebrow">STANDALONE LOCAL TOOL · AI CONTEXT WORKBENCH</div>
+    <h1 class="hero-title" style="font-size:32px;">PDF to Clean Text — Page-Indexed Extraction</h1>
+    <p class="hero-sub">Extract clean UTF-8 text from searchable PDFs locally with empty-page detection, garbled character checks, and token count estimates.</p>
+    <script src="/tools/tool-engine.js"></script>
+    
+        <div class="card">
+          <h4>Upload .PDF File (Local Engine)</h4>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
+            <input type="file" id="toolFile" accept=".pdf" class="input" style="max-width:340px;" />
+            <select id="toolMode" class="select" style="max-width:200px;">
+              <option value="auto">Auto (Best Structure)</option>
+              <option value="docling">Layout-Aware / Docling</option>
+              <option value="markitdown">MarkItDown (Fast)</option>
+            </select>
+            <button class="btn btn-primary" id="btnRunTool">Convert Locally</button>
+          </div>
+          <div id="toolStatus" class="mono" style="font-size:12px;color:var(--ink-muted);margin-top:8px;">Ready · Runs locally on your machine via ContextForge.</div>
+          <textarea id="toolOutput" class="textarea" style="margin-top:10px;min-height:200px;" placeholder="Converted output will appear here...">[Page 1] Refund Policy: Standard subscriptions include a 30-day full refund window...</textarea>
+          <div style="display:flex;gap:8px;margin-top:10px;">
+            <button class="btn btn-sm" id="btnDownloadOut">Download Output</button>
+            <a class="btn btn-sm btn-ink" href="/">Open Full Context Workbench →</a>
+          </div>
+        </div>
+        <script>
+          document.getElementById('btnRunTool').onclick = async () => {
+            const f = document.getElementById('toolFile').files[0];
+            if (!f) return alert('Choose a file first.');
+            document.getElementById('toolStatus').textContent = 'Parsing locally...';
+            try {
+              const res = await ContextForgeTool.convertFileViaLocalApi(f, document.getElementById('toolMode').value);
+              document.getElementById('toolOutput').value = res.markdown;
+              document.getElementById('toolStatus').textContent = 'Done · ' + ContextForgeTool.estimateTokens(res.markdown) + ' est. tokens · 100% local.';
+            } catch (e) {
+              document.getElementById('toolStatus').textContent = 'Notice: ' + e.message;
+            }
+          };
+          document.getElementById('btnDownloadOut').onclick = () => ContextForgeTool.downloadText('pdf-to-text-output.md', document.getElementById('toolOutput').value);
+        </script>
+    <section class="sample-grid" style="margin-top:24px;">
+      <div class="card"><h4>AI Workflow Use Case</h4><p style="margin:0;color:var(--ink-secondary);">Fast plain-text extraction for keyword search, diffing policy revisions, and feeding lightweight local LLMs.</p></div>
+      <div class="card"><h4>Privacy &amp; Local-First Guarantee</h4><p style="margin:0;color:var(--ink-secondary);">Files stay on your machine. Remote AI calls are off by default, and exports automatically redact detected API keys.</p></div>
+    </section>
+    <section style="margin-top:24px;">
+      <h3 style="font-size:16px;">Frequently Asked Questions</h3>
+      <div class="card"><h4>How does PDF to Text handle encoding errors?</h4><p style="margin:0;color:var(--ink-secondary);">Every extraction runs a mojibake and control-character check so broken fonts are surfaced immediately.</p></div>
+<div class="card"><h4>Can I upgrade the output into a Context Pack?</h4><p style="margin:0;color:var(--ink-secondary);">Yes — open the full ContextForge Workspace to add multiple files, deduplicate, and export a ZIP Context Pack.</p></div>
+    </section>
+    <section class="tools-strip">
+      <h3>Related ContextForge Tools</h3>
+      <div class="tools-links"><a class="tool-chip" href="/pdf-to-markdown">Pdf To Markdown</a>
+<a class="tool-chip" href="/pdf-to-text">Pdf To Text</a>
+<a class="tool-chip" href="/url-to-markdown">Url To Markdown</a>
+<a class="tool-chip" href="/website-to-markdown">Website To Markdown</a>
+<a class="tool-chip" href="/youtube-transcript-generator">Youtube Transcript Generator</a>
+<a class="tool-chip" href="/llm-token-counter">Llm Token Counter</a>
+<a class="tool-chip" href="/json-formatter">Json Formatter</a>
+<a class="tool-chip" href="/text-chunker">Text Chunker</a>
+<a class="tool-chip" href="/docx-to-markdown">Docx To Markdown</a>
+<a class="tool-chip" href="/markdown-to-pdf">Markdown To Pdf</a></div>
+    </section>
+  </main>
+</body>
+</html>

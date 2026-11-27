@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url><loc>https://waterdolphinkiller.github.io/ai-context-workbench/</loc><priority>1.0</priority></url>
+  <url><loc>https://waterdolphinkiller.github.io/ai-context-workbench/pdf-to-markdown</loc><priority>0.9</priority></url>
+  <url><loc>https://waterdolphinkiller.github.io/ai-context-workbench/pdf-to-text</loc><priority>0.9</priority></url>
+  <url><loc>https://waterdolphinkiller.github.io/ai-context-workbench/url-to-markdown</loc><priority>0.9</priority></url>
+  <url><loc>https://waterdolphinkiller.github.io/ai-context-workbench/website-to-markdown</loc><priority>0.85</priority></url>
+  <url><loc>https://waterdolphinkiller.github.io/ai-context-workbench/youtube-transcript-generator</loc><priority>0.9</priority></url>
+  <url><loc>https://waterdolphinkiller.github.io/ai-context-workbench/llm-token-counter</loc><priority>0.9</priority></url>
+  <url><loc>https://waterdolphinkiller.github.io/ai-context-workbench/json-formatter</loc><priority>0.85</priority></url>
+  <url><loc>https://waterdolphinkiller.github.io/ai-context-workbench/text-chunker</loc><priority>0.85</priority></url>
+  <url><loc>https://waterdolphinkiller.github.io/ai-context-workbench/docx-to-markdown</loc><priority>0.85</priority></url>
+  <url><loc>https://waterdolphinkiller.github.io/ai-context-workbench/markdown-to-pdf</loc><priority>0.85</priority></url>
+  <url><loc>https://waterdolphinkiller.github.io/ai-context-workbench/guide</loc><priority>0.95</priority></url>
+</urlset>

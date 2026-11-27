@@ -1,0 +1,1464 @@
+<!DOCTYPE html>
+<html lang="en-US">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ContextForge — Local-First AI Context Workbench (Open-Source)</title>
+  <meta name="description" content="Prepare better context for every AI. Turn PDFs, Office files, emails, websites, YouTube transcripts, and GitHub repositories into clean, citation-backed, secret-scrubbed Context Packs locally." />
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
+  <link rel="canonical" href="https://waterdolphinkiller.github.io/ai-context-workbench/" />
+  <link rel="alternate" hreflang="en-US" href="https://waterdolphinkiller.github.io/ai-context-workbench/" />
+  <link rel="alternate" hreflang="x-default" href="https://waterdolphinkiller.github.io/ai-context-workbench/" />
+  <link rel="alternate" type="text/plain" title="LLMs Concise Index" href="/llms.txt" />
+  <link rel="alternate" type="text/plain" title="LLMs Full Documentation" href="/llms-full.txt" />
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="en_US" />
+  <meta property="og:site_name" content="ContextForge — AI Context Workbench" />
+  <meta property="og:title" content="ContextForge — Local-First AI Context Preparation Studio" />
+  <meta property="og:description" content="Turn PDFs, websites, emails, spreadsheets, and GitHub repositories into clean, traceable, token-budgeted Context Packs — 100% locally." />
+  <meta property="og:url" content="https://waterdolphinkiller.github.io/ai-context-workbench/" />
+  <meta property="og:image" content="https://waterdolphinkiller.github.io/ai-context-workbench/og-preview.svg" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="ContextForge — Prepare Better Context for Every AI" />
+  <meta name="twitter:description" content="Local-first studio: scrub API keys &amp; US SSNs, catch cross-doc conflicts, compress GitHub repos with AST skeletons, and 1-click copy or serve via MCP." />
+  <meta name="twitter:image" content="https://waterdolphinkiller.github.io/ai-context-workbench/og-preview.svg" />
+  <link rel="stylesheet" href="/styles.css" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "AI Context Workbench (ContextForge)",
+    "alternateName": "ContextForge",
+    "applicationCategory": "DeveloperApplication",
+    "operatingSystem": "macOS, Windows, Linux, Web",
+    "softwareVersion": "3.7.0",
+    "datePublished": "2026-11-27",
+    "dateModified": "2026-11-27",
+    "inLanguage": "en-US",
+    "url": "https://waterdolphinkiller.github.io/ai-context-workbench/",
+    "downloadUrl": "https://github.com/waterdolphinkiller/ai-context-workbench/releases",
+    "codeRepository": "https://github.com/waterdolphinkiller/ai-context-workbench",
+    "sameAs": ["https://github.com/waterdolphinkiller/ai-context-workbench"],
+    "license": "https://www.apache.org/licenses/LICENSE-2.0",
+    "author": {
+      "@type": "Organization",
+      "name": "ContextForge Open-Source Project",
+      "url": "https://github.com/waterdolphinkiller/ai-context-workbench"
+    },
+    "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"},
+    "featureList": [
+      "100% local-first ingestion for PDF, DOCX, XLSX, PPTX, CSV/TSV, JSON/JSONL, XML/YAML, EML/MBOX, EPUB, RTF, ZIP, websites, YouTube transcripts, and public GitHub repositories",
+      "Automatic local scrubbing of OpenAI, Anthropic, AWS, GitHub, Stripe, Slack API keys, JWTs, database passwords, private keys, and US Social Security Numbers (SSNs)",
+      "Exact page, slide, sheet row, timestamp, and code-line provenance tracking with side-by-side original PDF inspection",
+      "MinHash-LSH near-duplicate detection (99.0% recall, 0% false positives) and cross-document numeric/pricing conflict guard",
+      "Python and TypeScript AST Code Skeleton compression saving 55-75% of codebase tokens while preserving the Full Source Pack",
+      "Token budget calibration for Claude, ChatGPT (GPT-6.2), Gemini, Cursor, and local Ollama (8K/32K) windows",
+      "1-click Markdown or Claude XML clipboard copy, portable .zip Context Pack export, and 9-tool read-only MCP server",
+      "Native double-click macOS (.dmg) and Windows (.exe) desktop launchers plus CLI, FastAPI REST API, and Docker support"
+    ],
+    "description": "Local-first AI Context Preparation Studio for preparing, verifying, deduplicating, secret-scrubbing, token-budgeting, and exporting traceable Context Packs for ChatGPT, Claude, Gemini, Cursor, Ollama, and MCP."
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    "name": "ContextForge — AI Context Workbench",
+    "url": "https://waterdolphinkiller.github.io/ai-context-workbench/",
+    "inLanguage": "en-US",
+    "description": "Free, open-source, local-first AI Context Preparation Studio and 10 standalone local document-to-AI utilities."
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "HowTo",
+    "name": "How to Prepare a Clean, Citation-Backed AI Context Pack Locally",
+    "description": "Turn messy PDFs, spreadsheets, emails, webpages, and GitHub repositories into a verified, secret-scrubbed Context Pack for Claude, ChatGPT, Gemini, Cursor, or Ollama in three steps.",
+    "totalTime": "PT1M",
+    "step": [
+      {
+        "@type": "HowToStep",
+        "position": 1,
+        "name": "Drop files or paste any URL locally",
+        "text": "Drag PDFs, SEC 10-K filings, Excel sheets, .eml email threads, or press Cmd/Ctrl+V with a public GitHub repo or webpage URL. Everything parses locally on your machine with zero cloud uploads."
+      },
+      {
+        "@type": "HowToStep",
+        "position": 2,
+        "name": "Audit conflicts, scrub secrets, and fit your token budget",
+        "text": "Inspect the 10-point extraction scorecard, review flagged numeric or pricing contradictions across sources, automatically redact API keys and US SSNs, and optionally apply AST Code Skeleton compression."
+      },
+      {
+        "@type": "HowToStep",
+        "position": 3,
+        "name": "Copy in 1 click, export a .zip Context Pack, or connect via MCP",
+        "text": "Copy citation-backed Markdown or Claude XML directly to your clipboard, download a portable Context Pack .zip, or connect Cursor and Claude Code to the 9-tool read-only MCP server."
+      }
+    ]
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "Do my files leave my computer or get sent to OpenAI / Anthropic?",
+        "acceptedAnswer": {"@type": "Answer", "text": "Never by default. ContextForge is local-first by architecture: PDF/Office/email/CSV parsing, MinHash-LSH deduplication, conflict detection, secret/SSN scrubbing, and SQLite FTS5 search all execute locally on your machine."}
+      },
+      {
+        "@type": "Question",
+        "name": "What secrets and sensitive data are redacted automatically?",
+        "acceptedAnswer": {"@type": "Answer", "text": "Before copying to clipboard or exporting a Context Pack, ContextForge scrubs OpenAI, Anthropic, GitHub PAT, AWS, Google, Stripe, and Slack keys, JWTs, Postgres/MySQL/MongoDB/Redis connection strings with passwords, .env secret assignments, RSA/OpenSSH private keys, and US Social Security Numbers (XXX-XX-XXXX)."}
+      },
+      {
+        "@type": "Question",
+        "name": "Can non-technical users run ContextForge without Python or a terminal?",
+        "acceptedAnswer": {"@type": "Answer", "text": "Yes. Download the native double-click ContextForge-macOS.dmg or ContextForge-Windows.exe from GitHub Releases — double-clicking starts the local engine in the background and opens your browser automatically. You can also test the Browser Demo and standalone tools right here online."}
+      },
+      {
+        "@type": "Question",
+        "name": "How does GitHub repository packing and AST Code Skeleton mode work?",
+        "acceptedAnswer": {"@type": "Answer", "text": "Paste any public https://github.com/owner/repo URL (or press Cmd/Ctrl+V anywhere). ContextForge respects .gitignore, skips binary blobs, records exact file/line provenance, and offers an AST Code Skeleton stage that keeps typed signatures and docstrings while cutting 55-75% of codebase tokens."}
+      },
+      {
+        "@type": "Question",
+        "name": "How do I connect ContextForge to Cursor, Claude Code, or local Ollama?",
+        "acceptedAnswer": {"@type": "Answer", "text": "Add contextforge mcp --db /path/to/workbench.db to your MCP configuration to expose 9 read-only, project-sandboxed tools. Pair it with contextforge watch so local folder edits sync live, or use the Ollama 8K/32K token budget profiles to split large packs cleanly."}
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#" id="brandHomeBtn" aria-label="ContextForge Home">
+      <span class="brand-mark">C</span>
+      <span>ContextForge</span>
+      <span class="brand-tag">Local-First · Apache-2.0</span>
+    </a>
+
+    <nav class="topbar-controls" aria-label="Primary Workspace Controls">
+      <span class="mode-pill" id="runtimeModePill">Checking local engine…</span>
+      <select class="select" id="projectSelect" aria-label="Select Project" style="width: 185px; display: none;"></select>
+      <a class="btn btn-sm btn-ghost" href="/guide">Field Manual &amp; FAQ</a>
+      <button class="btn btn-sm" id="btnCmdPalette" title="Command Palette (⌘K)">⌘K</button>
+      <button class="btn btn-sm" id="btnNewProject">+ Project</button>
+      <button class="btn btn-sm" id="btnCompareParsers" style="display: none;">Compare Parsers</button>
+      <button class="btn btn-sm" id="btnSnapshot" style="display: none;">Save Snapshot</button>
+      <button class="btn btn-sm btn-ink" id="btnCopyContext" style="display: none;" title="Copy citation-backed Markdown to clipboard">Copy Context</button>
+      <button class="btn btn-primary btn-sm" id="btnExportModal" style="display: none;">Export Pack</button>
+    </nav>
+  </header>
+
+  <!-- Editorial Landing & 10-Second Universal Context Inbox -->
+  <main id="homeView" class="home-shell">
+    <!-- Full-Bleed Swiss Observatory Hero Theater -->
+    <section class="hero-theater" id="heroAtelierStage" aria-label="ContextForge Interactive 3D Observatory Hero">
+      <canvas id="heroThreeCanvas"></canvas>
+      <div class="theater-scrim"></div>
+
+      <!-- 3D-to-2D Raycasted Live Folio Inspection Pin -->
+      <div class="stage-hover-pin" id="stageHoverPin" aria-hidden="true">
+        <div class="stage-hover-pin-head">
+          <span id="pinFileName">Annual_Report_2026.pdf</span>
+          <span id="pinCoord">p.18</span>
+        </div>
+        <div class="stage-hover-pin-sub" id="pinDetail">Verified table · 412 tokens · Clean</div>
+        <div class="stage-hover-pin-cta" id="pinCta">Click folio to distill into core →</div>
+      </div>
+
+      <div class="theater-inner">
+        <!-- Left: Editorial Typography & Dark-Glass Context Inbox -->
+        <div class="theater-copy reveal-in">
+          <div class="hero-eyebrow"><span class="live-dot"></span> LOCAL-FIRST AI CONTEXT PREPARATION STUDIO</div>
+          <h1 class="hero-title">Prepare better context for <em>every AI.</em></h1>
+          <p class="hero-sub">
+            Turn messy PDFs, Office files, emails, websites, YouTube transcripts, and public GitHub repositories into clean, citation-backed, secret-scrubbed Context Packs — strictly on your own machine.
+          </p>
+
+          <div class="dropzone" id="homeDropzone">
+            <div class="dropzone-top">
+              <div>
+                <strong style="font-size: 14px; display: block;">Drop files, paste a GitHub repo, or press ⌘V</strong>
+                <span class="dropzone-sub">Zero cloud uploads · Zero login · Auto secret &amp; US SSN scrubbing</span>
+              </div>
+              <input type="file" id="hiddenFileInput" multiple style="display: none;" />
+              <button class="btn btn-primary" id="btnHomeAddSources">Add Sources</button>
+            </div>
+            <div class="dropzone-formats">
+              PDF · DOCX · XLSX · PPTX · CSV/TSV · JSON/JSONL · XML/YAML · EML/MBOX · EPUB · RTF · ZIP · MD · CODE
+            </div>
+            <div class="quick-source-bar">
+              <button class="btn btn-sm" id="btnQuickGithub">GitHub Repo URL</button>
+              <button class="btn btn-sm" id="btnQuickUrl">Website URL</button>
+              <button class="btn btn-sm" id="btnQuickYoutube">YouTube / VTT</button>
+              <button class="btn btn-sm" id="btnQuickText">Paste Text / JSON</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Top-Right: Frameless Editorial Telemetry Readout -->
+        <div class="theater-telemetry reveal-in delay-1">
+          <div class="telemetry-kicker">
+            <span class="telemetry-dot"></span>
+            <span id="stageIngestCounter">ARCHIVAL PRISM · 18 FOLIOS</span>
+          </div>
+          <div class="telemetry-title" id="stageTitle">Traceable Archival Provenance</div>
+          <span class="telemetry-metric" id="stageMetric">100% Citations · 53 ms</span>
+          <p class="telemetry-desc" id="stageDesc">Hover any orbiting folio to inspect its page or line coordinate — click a folio to pull it into the emerald prism.</p>
+          <div class="telemetry-hint">DRAG TO ORBIT · SCROLL TO ZOOM · CLICK FOLIO TO DISTILL</div>
+        </div>
+      </div>
+
+      <!-- Bottom-Center: Single-Row Floating Glass Dock (Zero Clutter) -->
+      <div class="theater-dock-wrap">
+        <div class="theater-dock">
+          <div class="dock-tabs" id="heroSpecimenTabs" role="tablist" aria-label="3D Engine Modes">
+            <button type="button" class="dock-pill active" data-spec="provenance" role="tab" aria-selected="true">01 Provenance</button>
+            <button type="button" class="dock-pill" data-spec="privacy" role="tab" aria-selected="false">02 Privacy</button>
+            <button type="button" class="dock-pill" data-spec="conflicts" role="tab" aria-selected="false">03 Conflicts</button>
+            <button type="button" class="dock-pill" data-spec="budget" role="tab" aria-selected="false">04 AST</button>
+            <button type="button" class="dock-pill" data-spec="deliver" role="tab" aria-selected="false">05 MCP</button>
+          </div>
+          <div class="dock-sep"></div>
+          <div class="dock-slider-group">
+            <span class="dock-slider-label">Distill</span>
+            <input type="range" id="distillSlider" class="stage-distill-slider" min="0" max="100" value="18" aria-label="Context Distillation Level" />
+            <span class="dock-slider-val" id="distillVal">18%</span>
+          </div>
+          <div class="dock-sep"></div>
+          <button type="button" class="dock-forge-btn" id="btnForgePulse" title="Trigger Context Distillation Pulse">✦ Forge</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Verified Engineering Benchmarks Strip -->
+    <section class="metric-strip reveal-in delay-2" aria-label="Measured Local Performance">
+      <div class="metric-item"><strong>53 ms</strong><span>50-page locked PDF + header strip</span></div>
+      <div class="metric-item"><strong>36 ms</strong><span>100,000-row streaming CSV (O(1) RAM)</span></div>
+      <div class="metric-item"><strong>99.0%</strong><span>MinHash-LSH dedup recall (0% FP)</span></div>
+      <div class="metric-item"><strong>0 Bytes</strong><span>Unrequested cloud file uploads</span></div>
+    </section>
+
+    <!-- Instant Sample Packs -->
+    <div class="section-head reveal-in delay-3">
+      <div>
+        <div class="hero-eyebrow" style="margin-bottom:4px;">INSTANT INTERACTIVE WORKSPACES</div>
+        <h2 class="section-title">Start with a curated specimen pack.</h2>
+      </div>
+      <span style="font-size:13px;color:var(--ink-muted);">Works immediately in Browser Demo Mode or full Local Engine.</span>
+    </div>
+    <section class="sample-grid">
+      <button class="sample-card" data-sample="research">
+        <div class="badge badge-pass" style="margin-bottom: 8px;">Interactive Sample</div>
+        <h3>Research &amp; Diligence Pack</h3>
+        <p>Annual report excerpt + live pricing webpage with a real $49 vs $59 conflict, duplicate boilerplate, and citations.</p>
+      </button>
+      <button class="sample-card" data-sample="docs">
+        <div class="badge" style="margin-bottom: 8px;">Interactive Sample</div>
+        <h3>Technical Docs Pack</h3>
+        <p>API reference Markdown + structured endpoint tables + rate-limit specs ready for Cursor or Claude Code.</p>
+      </button>
+      <button class="sample-card" data-sample="codebase">
+        <div class="badge" style="margin-bottom: 8px;">Interactive Sample</div>
+        <h3>Codebase Architecture Pack</h3>
+        <p>Python security module + line-range provenance + AST Code Skeleton compression ready for deep code review.</p>
+      </button>
+    </section>
+
+    <!-- Editorial Story & Comparison (High-Signal GEO/SEO) -->
+    <section class="editorial-panel" id="storySection">
+      <div class="hero-eyebrow">WHY WE BUILT CONTEXTFORGE</div>
+      <h2 class="section-title" style="margin-bottom:14px;">The messy last mile before your prompt shouldn't cost an hour — or leak a secret.</h2>
+      <p style="color:var(--ink-secondary);max-width:820px;margin:0 0 14px;font-size:15px;">
+        Picture a real Tuesday afternoon: you have a 50-page locked financial PDF, a live pricing page that quietly changed from <strong>$49/mo to $59/mo</strong>, three client <code>.eml</code> threads, a 100,000-row CSV export, and a GitHub repository. Dragging raw files straight into a chat window buries key tables under repeated page headers, lets outdated figures contradict each other, and risks pasting an API key or US Social Security Number into a cloud chat log.
+      </p>
+      <p style="color:var(--ink-secondary);max-width:820px;margin:0 0 22px;font-size:15px;">
+        <strong>ContextForge owns that exact upstream step.</strong> It runs locally on your machine, audits extraction quality across 10 concrete checks, scrubs credentials automatically, and packages everything into a portable Context Pack you can inspect side-by-side against original PDF pages and reuse across ChatGPT, Claude, Gemini, Cursor, and Ollama.
+      </p>
+
+      <div class="workflow-steps-grid" aria-label="Three-Step Local Context Workflow">
+        <article class="workflow-step-card">
+          <div class="workflow-step-num">Step 01 · Local Ingest</div>
+          <h3>Drop Files or Paste Any URL</h3>
+          <p>Drop SEC 10-K filings, M&amp;A diligence PDFs, Excel ledgers, or client <code>.eml</code> threads — or press <code>⌘V</code> with a public GitHub repo. Everything parses locally with zero cloud uploads.</p>
+        </article>
+        <article class="workflow-step-card">
+          <div class="workflow-step-num">Step 02 · Verify &amp; Scrub</div>
+          <h3>Catch Conflicts &amp; Redact PII</h3>
+          <p>Audit extraction quality across 10 checks, flag pricing contradictions before prompting, automatically scrub API keys and US SSNs, and trim 55–75% of code tokens with AST Skeletons.</p>
+        </article>
+        <article class="workflow-step-card">
+          <div class="workflow-step-num">Step 03 · Portable Delivery</div>
+          <h3>Copy, Export .ZIP, or Serve MCP</h3>
+          <p>Copy citation-backed Markdown or Claude XML in 1 click, export a portable <code>.zip</code> Context Pack for ChatGPT, Gemini, or Ollama, or connect Cursor and Claude Code via 9-tool read-only MCP.</p>
+        </article>
+      </div>
+
+      <div style="overflow-x:auto;">
+        <table class="editorial-table">
+          <thead>
+            <tr>
+              <th>Workflow Need</th>
+              <th>Direct Chat Upload</th>
+              <th>Single-Format Scripts</th>
+              <th>ContextForge Studio</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Privacy &amp; PII Scrubbing</strong></td>
+              <td>Uploads raw files to cloud</td>
+              <td>Manual regex required</td>
+              <td><strong>100% local + auto-scrubs API keys, JWTs, DB URIs &amp; US SSNs</strong></td>
+            </tr>
+            <tr>
+              <td><strong>Cross-Document Conflicts</strong></td>
+              <td>Silently blends old &amp; new figures</td>
+              <td>Not detected</td>
+              <td><strong>Flags numeric &amp; price conflicts with source timestamps</strong></td>
+            </tr>
+            <tr>
+              <td><strong>Traceable Citations</strong></td>
+              <td>Locked inside one chat thread</td>
+              <td>Lost when concatenated</td>
+              <td><strong>100% page, slide, sheet, timestamp &amp; code-line provenance</strong></td>
+            </tr>
+            <tr>
+              <td><strong>Multi-AI Portability</strong></td>
+              <td>Single vendor only</td>
+              <td>Static text dump</td>
+              <td><strong>1-Click Markdown/XML Copy · .ZIP Pack · 9-Tool MCP · CLI</strong></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Editorial Accordion FAQ (Crawlable & Zero-Clutter) -->
+    <section class="tools-strip" id="faqSection">
+      <div class="hero-eyebrow" style="margin-bottom:4px;">Frequently Asked Questions</div>
+      <h2 class="section-title">Everything you need to know before your first Context Pack.</h2>
+      <div class="faq-list">
+        <details class="faq-item" open>
+          <summary>Do my files leave my computer or get sent to OpenAI / Anthropic?</summary>
+          <p>Never by default. ContextForge is local-first by architecture: PDF/Office/email/CSV parsing, MinHash-LSH deduplication, conflict detection, secret/SSN scrubbing, and SQLite FTS5 search all execute locally on your machine.</p>
+        </details>
+        <details class="faq-item">
+          <summary>What secrets and sensitive data are redacted automatically?</summary>
+          <p>Before copying to clipboard or exporting a Context Pack, ContextForge scrubs OpenAI, Anthropic, GitHub PAT, AWS, Google, Stripe, and Slack keys, JWTs, Postgres/MySQL/MongoDB/Redis connection strings with passwords, <code>.env</code> secret assignments, RSA/OpenSSH private keys, and US Social Security Numbers (<code>XXX-XX-XXXX</code>).</p>
+        </details>
+        <details class="faq-item">
+          <summary>Can non-technical users run ContextForge without Python or a terminal?</summary>
+          <p>Yes. Download the native double-click <code>ContextForge-macOS.dmg</code> or <code>ContextForge-Windows.exe</code> from GitHub Releases — double-clicking starts the local engine in the background and opens your browser automatically. You can also test the Browser Demo and standalone tools right here online.</p>
+        </details>
+        <details class="faq-item">
+          <summary>How does GitHub repository packing and AST Code Skeleton mode work?</summary>
+          <p>Paste any public <code>https://github.com/owner/repo</code> URL (or press <code>⌘V</code> anywhere). ContextForge respects <code>.gitignore</code>, skips binary blobs, records exact file/line provenance, and offers an AST Code Skeleton stage that keeps typed signatures and docstrings while cutting 55–75% of codebase tokens.</p>
+        </details>
+        <details class="faq-item">
+          <summary>How do I connect ContextForge to Cursor, Claude Code, or local Ollama?</summary>
+          <p>Add <code>contextforge mcp --db /path/to/workbench.db</code> to your MCP configuration to expose 9 read-only, project-sandboxed tools. Pair it with <code>contextforge watch</code> so local folder edits sync live, or use the Ollama 8K/32K token budget profiles to split large packs cleanly.</p>
+        </details>
+      </div>
+      <p style="margin-top:14px;font-size:13.5px;">
+        Looking for step-by-step commands and full MCP setup? Read the <a href="/guide" style="color:var(--accent);font-weight:600;">Complete Field Manual &amp; 8-Question FAQ →</a>
+      </p>
+    </section>
+
+    <!-- Standalone Free Local Tools (US Organic SEO Entry Points) -->
+    <section class="tools-strip" aria-label="Standalone Local Tools">
+      <h3>Standalone Free Local Tools</h3>
+      <div class="tools-links">
+        <a class="tool-chip" href="/pdf-to-markdown">PDF to Markdown</a>
+        <a class="tool-chip" href="/pdf-to-text">PDF to Text</a>
+        <a class="tool-chip" href="/url-to-markdown">URL to Markdown</a>
+        <a class="tool-chip" href="/website-to-markdown">Website to Markdown</a>
+        <a class="tool-chip" href="/youtube-transcript-generator">YouTube Transcript Generator</a>
+        <a class="tool-chip" href="/llm-token-counter">LLM Token Counter</a>
+        <a class="tool-chip" href="/json-formatter">JSON Formatter &amp; Budget</a>
+        <a class="tool-chip" href="/text-chunker">Text Chunker</a>
+        <a class="tool-chip" href="/docx-to-markdown">DOCX to Markdown</a>
+        <a class="tool-chip" href="/markdown-to-pdf">Markdown to PDF</a>
+      </div>
+    </section>
+
+    <footer class="site-footer">
+      <span>ContextForge (AI Context Workbench) · Open-Source Apache-2.0 · Local-First</span>
+      <div>
+        <a href="/guide">Guide &amp; FAQ</a>
+        <a href="/llms.txt">llms.txt</a>
+        <a href="/llms-full.txt">llms-full.txt</a>
+        <a href="/sitemap.xml">Sitemap</a>
+        <a href="https://github.com/waterdolphinkiller/ai-context-workbench" target="_blank" rel="noopener">GitHub</a>
+      </div>
+    </footer>
+  </main>
+
+  <!-- 3-Pane IDE Workspace -->
+  <section id="workspaceView" class="workspace-shell" style="display: none;">
+    <!-- Left: Sources -->
+    <aside class="pane">
+      <div class="pane-header">
+        <span class="pane-title">Sources</span>
+        <button class="btn btn-sm btn-primary" id="btnWsAddSource">+ Add</button>
+      </div>
+      <div style="padding: 8px 12px; border-bottom: 1px solid var(--border);">
+        <input class="input" id="sourceFilterInput" placeholder="Filter sources..." />
+      </div>
+      <div class="pane-body" id="sourceList"></div>
+    </aside>
+
+    <!-- Center: Workspace Modes -->
+    <main class="pane pane-center">
+      <div class="pane-header">
+        <div class="tab-bar" id="workspaceTabs">
+          <button class="tab-btn active" data-tab="overview">Overview</button>
+          <button class="tab-btn" data-tab="preview">Chunks</button>
+          <button class="tab-btn" data-tab="evidence">Evidence</button>
+          <button class="tab-btn" data-tab="conflicts">Conflicts &amp; Dedup</button>
+          <button class="tab-btn pro-only" data-tab="pipeline" style="display:none;">Pipeline DAG</button>
+          <button class="tab-btn pro-only" data-tab="compression" style="display:none;">Compression Lab</button>
+          <button class="tab-btn pro-only" data-tab="versions" style="display:none;">Versions</button>
+          <button class="tab-btn pro-only" data-tab="tests" style="display:none;">Test Suite</button>
+          <button class="btn btn-sm btn-ghost" id="btnToggleProMode" title="Toggle Pro Studio Tabs">Pro Mode ▾</button>
+        </div>
+        <input class="input" id="chunkSearchInput" placeholder="Search context..." style="width: 175px; padding: 5px 9px;" />
+      </div>
+      <div class="pane-body" id="centerStage"></div>
+    </main>
+
+    <!-- Right: Context Inspector -->
+    <aside class="pane">
+      <div class="pane-header">
+        <span class="pane-title">Context Inspector</span>
+        <select class="select" id="profileSelect" style="width: 155px; padding: 4px 6px; font-size: 12px;"></select>
+      </div>
+      <div class="pane-body" id="inspectorPanel"></div>
+    </aside>
+  </section>
+
+  <footer class="build-log" id="buildLogBar">
+    <span id="buildLogLeft">BUILD LOG · Local-First Mode · Zero unrequested cloud uploads</span>
+    <span style="display:flex;align-items:center;gap:8px;"><span id="jobProgressBadge" style="display:none;color:#6ee7b7;"></span><button class="btn btn-sm" id="btnCancelJob" style="display:none;padding:2px 8px;font-size:11px;">Cancel Job</button><span id="buildLogRight">Press ⌘K for commands</span></span>
+  </footer>
+
+  <!-- Add Source Modal -->
+  <div class="modal-backdrop" id="addSourceModal">
+    <div class="modal-box">
+      <h3>Add Source to Project</h3>
+      <div style="display: flex; gap: 6px; margin-bottom: 12px; flex-wrap: wrap;">
+        <button class="btn btn-sm btn-ink" data-add-mode="file">Upload File</button>
+        <button class="btn btn-sm" data-add-mode="github">GitHub Repo</button>
+        <button class="btn btn-sm" data-add-mode="url">Website URL</button>
+        <button class="btn btn-sm" data-add-mode="youtube">YouTube / VTT</button>
+        <button class="btn btn-sm" data-add-mode="text">Paste Text / JSON</button>
+      </div>
+      <div id="addSourceFormArea"></div>
+      <div style="display: flex; justify-content: flex-end; gap: 8px; margin-top: 14px;">
+        <button class="btn btn-sm" id="btnCloseAddModal">Cancel</button>
+        <button class="btn btn-sm btn-primary" id="btnSubmitAddSource">Ingest Source</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Export Pack Modal -->
+  <div class="modal-backdrop" id="exportModal">
+    <div class="modal-box">
+      <h3>Export Context Pack</h3>
+      <div style="display: grid; gap: 10px;">
+        <label>Pack Variant
+          <select class="select" id="exportVariant">
+            <option value="full">Full Source Pack (100% original blocks preserved)</option>
+            <option value="optimized">Optimized Context Pack (deduplicated &amp; boilerplate cleaned)</option>
+          </select>
+        </label>
+        <label>Export Format
+          <select class="select" id="exportFormat">
+            <option value="zip">Universal Context Pack (.zip — manifest + sources + chunks + citations + reports)</option>
+            <option value="md">Single Markdown (context.md)</option>
+            <option value="jsonl">RAG Dataset (chunks.jsonl)</option>
+            <option value="csv">Tabular Chunks (chunks.csv)</option>
+          </select>
+        </label>
+        <label style="display: flex; align-items: center; gap: 8px; font-size: 13px;">
+          <input type="checkbox" id="exportFitBudget" /> Fit strictly inside active model Token Budget
+        </label>
+        <label style="display: flex; align-items: center; gap: 8px; font-size: 13px;">
+          <input type="checkbox" id="exportRedact" checked /> Automatically redact API keys, JWTs &amp; US SSNs
+        </label>
+      </div>
+      <div style="display: flex; justify-content: flex-end; gap: 8px; margin-top: 16px;">
+        <button class="btn btn-sm" id="btnCloseExportModal">Cancel</button>
+        <button class="btn btn-sm btn-primary" id="btnConfirmExport">Download Pack</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Command Palette Modal (⌘K) -->
+  <div class="modal-backdrop" id="cmdModal">
+    <div class="modal-box" style="max-width: 480px;">
+      <input class="input" id="cmdSearchInput" placeholder="Type a command or jump to a view..." />
+      <div id="cmdList" style="margin-top: 10px; max-height: 280px; overflow-y: auto;"></div>
+    </div>
+  </div>
+
+  <!-- New Project Modal -->
+  <div class="modal-backdrop" id="newProjectModal">
+    <div class="modal-box" style="max-width:420px;">
+      <h3>Create New Context Project</h3>
+      <input class="input" id="newProjectNameInput" placeholder="Project name..." />
+      <div style="display:flex;justify-content:flex-end;gap:8px;margin-top:14px;">
+        <button class="btn btn-sm" id="btnCloseNewProject">Cancel</button>
+        <button class="btn btn-sm btn-primary" id="btnConfirmNewProject">Create Project</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Compare Parsers Modal -->
+  <div class="modal-backdrop" id="compareModal">
+    <div class="modal-box">
+      <h3>Multi-Parser Side-by-Side Comparison</h3>
+      <p style="font-size:12.5px;color:var(--ink-secondary);margin-top:0;">Compare Docling (layout-aware) vs Microsoft MarkItDown on the same file.</p>
+      <div style="display:flex;gap:8px;">
+        <input type="file" id="compareFileInput" class="input" />
+        <button class="btn btn-sm btn-primary" id="btnRunCompare">Compare</button>
+      </div>
+      <div id="compareOutput"></div>
+      <div style="display:flex;justify-content:flex-end;margin-top:14px;">
+        <button class="btn btn-sm" id="btnCloseCompare">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="global-drop-overlay" id="globalDropOverlay">
+    <div>
+      <div class="hero-eyebrow">LOCAL-FIRST DROP ZONE</div>
+      <div class="drop-overlay-title">Drop files anywhere to add to your Context Project</div>
+      <p style="margin:0;color:var(--ink-secondary);">PDF · DOCX · XLSX · PPTX · CSV · EML · EPUB · ZIP · Code</p>
+    </div>
+  </div>
+  <div class="toast-stack" id="toastStack"></div>
+
+  <script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"></script>
+  <script>
+    // ContextForge 95+ Museum-Grade Swiss Observatory Three.js Hero (v3.7.3)
+    (() => {
+      const stage = document.getElementById("heroAtelierStage");
+      const canvas = document.getElementById("heroThreeCanvas");
+      const tabs = Array.from(document.querySelectorAll("#heroSpecimenTabs .dock-pill"));
+      const titleEl = document.getElementById("stageTitle");
+      const metricEl = document.getElementById("stageMetric");
+      const descEl = document.getElementById("stageDesc");
+      const pulseBtn = document.getElementById("btnForgePulse");
+      const slider = document.getElementById("distillSlider");
+      const sliderVal = document.getElementById("distillVal");
+      const counterEl = document.getElementById("stageIngestCounter");
+      const hoverPin = document.getElementById("stageHoverPin");
+      const pinFileName = document.getElementById("pinFileName");
+      const pinCoord = document.getElementById("pinCoord");
+      const pinDetail = document.getElementById("pinDetail");
+      const pinCta = document.getElementById("pinCta");
+      if (!stage || !canvas) return;
+
+      const MODES = {
+        provenance: {
+          title: "Traceable Archival Provenance",
+          metric: "100% Citations · 53 ms",
+          amber: false,
+          defaultDistill: 18,
+          desc: "Hover any orbiting specimen plaque to inspect its exact page, row, or code-line coordinate — click a plaque to distill it into the prism."
+        },
+        privacy: {
+          title: "Red-Team Secret Scrubbing",
+          metric: "API Keys · JWTs · US SSNs",
+          amber: false,
+          defaultDistill: 46,
+          desc: "An automated local audit ring sweeps every folio, stripping OpenAI/AWS keys, DB passwords, and US SSNs before export."
+        },
+        conflicts: {
+          title: "Cross-Document Conflict Guard",
+          metric: "$49/mo vs $59/mo Flagged",
+          amber: true,
+          defaultDistill: 58,
+          desc: "Contradictory figures lock into an amber review arc while MinHash-LSH collapses 99% of duplicate boilerplate."
+        },
+        budget: {
+          title: "AST Skeleton & Token Budget",
+          metric: "-68% Tokens · Full Pack Kept",
+          amber: false,
+          defaultDistill: 88,
+          desc: "Raw repositories compress into a dense geometric lattice of typed signatures for Claude 5.5, GPT-6.2, Gemini 4, and Ollama."
+        },
+        deliver: {
+          title: "1-Click Copy & 9-Tool MCP",
+          metric: "Claude · Cursor · Ollama",
+          amber: false,
+          defaultDistill: 100,
+          desc: "Distill once, route everywhere — luminous Context Pack streams radiate outward to 5 synchronized AI destinations."
+        }
+      };
+
+      const modeOrder = ["provenance", "privacy", "conflicts", "budget", "deliver"];
+      let activeMode = "provenance";
+      let userInteracted = false;
+      let forgePulse = 0;
+      let distillTarget = 0.18;
+      let distillSmooth = 0.18;
+      let distilledCount = 0;
+
+      function updateSliderUI(pct) {
+        if (slider) slider.value = String(Math.round(pct));
+        if (sliderVal) sliderVal.textContent = `${Math.round(pct)}%`;
+      }
+
+      function setMode(key, fromUser) {
+        if (!MODES[key]) return;
+        activeMode = key;
+        if (fromUser) userInteracted = true;
+        const m = MODES[key];
+        distillTarget = m.defaultDistill / 100;
+        updateSliderUI(m.defaultDistill);
+        if (titleEl) titleEl.textContent = m.title;
+        if (metricEl) {
+          metricEl.textContent = m.metric;
+          metricEl.classList.toggle("is-amber", !!m.amber);
+        }
+        if (descEl) descEl.textContent = m.desc;
+        tabs.forEach((t) => {
+          const on = t.dataset.spec === key;
+          t.classList.toggle("active", on);
+          t.setAttribute("aria-selected", on ? "true" : "false");
+        });
+      }
+
+      tabs.forEach((t) => t.addEventListener("click", (e) => {
+        e.stopPropagation();
+        setMode(t.dataset.spec, true);
+      }));
+
+      if (slider) {
+        slider.addEventListener("input", (e) => {
+          e.stopPropagation();
+          userInteracted = true;
+          const v = Number(e.target.value);
+          distillTarget = v / 100;
+          if (sliderVal) sliderVal.textContent = `${v}%`;
+        });
+      }
+
+      if (pulseBtn) {
+        pulseBtn.addEventListener("click", (e) => {
+          e.stopPropagation();
+          forgePulse = 1.0;
+          userInteracted = true;
+          distillTarget = 1.0;
+          updateSliderUI(100);
+        });
+      }
+
+      setInterval(() => {
+        if (userInteracted) return;
+        const home = document.getElementById("homeView");
+        if (home && home.style.display === "none") return;
+        const nextIdx = (modeOrder.indexOf(activeMode) + 1) % modeOrder.length;
+        setMode(modeOrder[nextIdx], false);
+      }, 6000);
+
+      function startFallback2D() {
+        const ctx = canvas.getContext("2d");
+        if (!ctx) return;
+        let t = 0;
+        function draw() {
+          const w = canvas.width = stage.clientWidth * Math.min(window.devicePixelRatio || 1, 2);
+          const h = canvas.height = stage.clientHeight * Math.min(window.devicePixelRatio || 1, 2);
+          ctx.clearRect(0, 0, w, h);
+          const cx = w * (stage.clientWidth >= 920 ? 0.66 : 0.5);
+          const cy = h * 0.45;
+          const r = Math.min(w, h) * 0.24;
+          ctx.strokeStyle = "rgba(230, 207, 158, 0.5)";
+          ctx.lineWidth = 1.5;
+          for (let i = 0; i < 3; i++) {
+            ctx.beginPath();
+            ctx.ellipse(cx, cy, r * (1 + i * 0.24), r * (0.4 + i * 0.14), t * (0.2 + i * 0.1) * (i % 2 ? -1 : 1), 0, Math.PI * 2);
+            ctx.stroke();
+          }
+          ctx.fillStyle = "rgba(16, 122, 92, 0.8)";
+          ctx.beginPath();
+          ctx.arc(cx, cy, r * 0.3, 0, Math.PI * 2);
+          ctx.fill();
+          t += 0.012;
+          requestAnimationFrame(draw);
+        }
+        draw();
+      }
+
+      if (typeof THREE === "undefined") {
+        startFallback2D();
+        return;
+      }
+
+      let renderer;
+      try {
+        renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true, powerPreference: "high-performance" });
+      } catch (err) {
+        startFallback2D();
+        return;
+      }
+
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      const maxAniso = renderer.capabilities.getMaxAnisotropy ? Math.min(renderer.capabilities.getMaxAnisotropy(), 16) : 8;
+      renderer.setPixelRatio(dpr);
+      renderer.toneMapping = THREE.ACESFilmicToneMapping;
+      renderer.toneMappingExposure = 1.28;
+      if (THREE.SRGBColorSpace) renderer.outputColorSpace = THREE.SRGBColorSpace;
+
+      const scene = new THREE.Scene();
+      // Atmospheric Observatory Fog (applied ONLY to distant floor & starlight; foreground hero has fog: false)
+      scene.fog = new THREE.FogExp2(0x070b0a, 0.038);
+
+      const camera = new THREE.PerspectiveCamera(44, 1, 0.1, 120);
+      let targetCamZ = 10.4;
+      let currentCamZ = 10.4;
+      camera.position.set(0, 0.9, currentCamZ);
+
+      // High-Contrast Museum Jewelry-Box Softbox Environment Map
+      const pmrem = new THREE.PMREMGenerator(renderer);
+      const envScene = new THREE.Scene();
+      envScene.background = new THREE.Color(0x060a09);
+      const sb1 = new THREE.Mesh(new THREE.PlaneGeometry(18, 9), new THREE.MeshBasicMaterial({ color: 0xfff5db }));
+      sb1.position.set(7, 8, 6); sb1.lookAt(0, 0, 0); envScene.add(sb1);
+      const sb2 = new THREE.Mesh(new THREE.PlaneGeometry(14, 7), new THREE.MeshBasicMaterial({ color: 0x26d99a }));
+      sb2.position.set(-8, -3, 5); sb2.lookAt(0, 0, 0); envScene.add(sb2);
+      const sb3 = new THREE.Mesh(new THREE.PlaneGeometry(12, 12), new THREE.MeshBasicMaterial({ color: 0xf3d494 }));
+      sb3.position.set(0, 10, -8); sb3.lookAt(0, 0, 0); envScene.add(sb3);
+      const sb4 = new THREE.Mesh(new THREE.PlaneGeometry(6, 14), new THREE.MeshBasicMaterial({ color: 0xffffff }));
+      sb4.position.set(10, 1, 2); sb4.lookAt(0, 0, 0); envScene.add(sb4);
+      scene.environment = pmrem.fromScene(envScene, 0.035).texture;
+      pmrem.dispose();
+
+      // Dramatic Chiaroscuro Studio Lighting
+      scene.add(new THREE.AmbientLight(0xf6f0e4, 0.42));
+      const keyLight = new THREE.DirectionalLight(0xfff4da, 2.8);
+      keyLight.position.set(6, 9, 8);
+      scene.add(keyLight);
+      const emeraldRim = new THREE.PointLight(0x10b981, 5.4, 30);
+      emeraldRim.position.set(-5.2, -1.8, 4.8);
+      scene.add(emeraldRim);
+      const champagneFill = new THREE.PointLight(0xf2d18c, 3.8, 26);
+      champagneFill.position.set(5.8, 3.6, 3.2);
+      scene.add(champagneFill);
+
+      const worldAnchor = new THREE.Group();
+      scene.add(worldAnchor);
+
+      // 0. Vast Swiss Observatory Floor + Warm Champagne Spotlight Pool
+      const observatoryFloor = new THREE.Group();
+      observatoryFloor.position.y = -2.85;
+      worldAnchor.add(observatoryFloor);
+
+      // Warm Champagne-Emerald Spotlight Pool directly beneath the Prism
+      const poolCanvas = document.createElement("canvas");
+      poolCanvas.width = 512; poolCanvas.height = 512;
+      const pCtx = poolCanvas.getContext("2d");
+      const pGrad = pCtx.createRadialGradient(256, 256, 12, 256, 256, 256);
+      pGrad.addColorStop(0, "rgba(243, 212, 148, 0.34)");
+      pGrad.addColorStop(0.32, "rgba(16, 185, 129, 0.18)");
+      pGrad.addColorStop(0.68, "rgba(11, 93, 71, 0.05)");
+      pGrad.addColorStop(1, "rgba(0, 0, 0, 0)");
+      pCtx.fillStyle = pGrad;
+      pCtx.fillRect(0, 0, 512, 512);
+      const poolTex = new THREE.CanvasTexture(poolCanvas);
+      const spotPool = new THREE.Mesh(
+        new THREE.PlaneGeometry(11.5, 11.5),
+        new THREE.MeshBasicMaterial({ map: poolTex, transparent: true, blending: THREE.AdditiveBlending, depthWrite: false, fog: true })
+      );
+      spotPool.rotation.x = -Math.PI / 2;
+      spotPool.position.y = 0.01;
+      observatoryFloor.add(spotPool);
+
+      [3.2, 5.4, 8.2, 11.8, 16.5].forEach((rad, idx) => {
+        const ring = new THREE.Mesh(
+          new THREE.RingGeometry(rad - 0.015, rad + 0.015, 128),
+          new THREE.MeshBasicMaterial({
+            color: idx % 2 === 0 ? 0xd8b878 : 0x10b981,
+            side: THREE.DoubleSide,
+            transparent: true,
+            opacity: Math.max(0.07, 0.26 - idx * 0.04),
+            fog: true
+          })
+        );
+        ring.rotation.x = Math.PI / 2;
+        observatoryFloor.add(ring);
+      });
+
+      const spokeCount = 24;
+      const spokePos = new Float32Array(spokeCount * 2 * 3);
+      for (let i = 0; i < spokeCount; i++) {
+        const a = (i / spokeCount) * Math.PI * 2;
+        spokePos[i * 6] = Math.cos(a) * 3.2; spokePos[i * 6 + 1] = 0; spokePos[i * 6 + 2] = Math.sin(a) * 3.2;
+        spokePos[i * 6 + 3] = Math.cos(a) * 16.5; spokePos[i * 6 + 4] = 0; spokePos[i * 6 + 5] = Math.sin(a) * 16.5;
+      }
+      const spokeGeo = new THREE.BufferGeometry();
+      spokeGeo.setAttribute("position", new THREE.BufferAttribute(spokePos, 3));
+      observatoryFloor.add(new THREE.LineSegments(
+        spokeGeo,
+        new THREE.LineBasicMaterial({ color: 0xd8b878, transparent: true, opacity: 0.12, fog: true })
+      ));
+
+      const rootGroup = new THREE.Group();
+      worldAnchor.add(rootGroup);
+
+      // Volumetric Champagne-Emerald Backlight Halo Sprite (fog: false)
+      const haloCanvas = document.createElement("canvas");
+      haloCanvas.width = 256; haloCanvas.height = 256;
+      const hCtx = haloCanvas.getContext("2d");
+      const hGrad = hCtx.createRadialGradient(128, 128, 6, 128, 128, 128);
+      hGrad.addColorStop(0, "rgba(243, 222, 178, 0.42)");
+      hGrad.addColorStop(0.26, "rgba(52, 211, 153, 0.34)");
+      hGrad.addColorStop(0.62, "rgba(11, 93, 71, 0.08)");
+      hGrad.addColorStop(1, "rgba(0, 0, 0, 0)");
+      hCtx.fillStyle = hGrad;
+      hCtx.fillRect(0, 0, 256, 256);
+      const haloSprite = new THREE.Sprite(
+        new THREE.SpriteMaterial({ map: new THREE.CanvasTexture(haloCanvas), transparent: true, blending: THREE.AdditiveBlending, depthWrite: false, fog: false })
+      );
+      haloSprite.scale.set(7.4, 7.4, 1);
+      rootGroup.add(haloSprite);
+
+      // 1. Triple-Layered Iridescent Optical Prism (Outer Iridescent Shell + Fine Golden Geodesic Cage + Deep Emerald Core)
+      const outerShell = new THREE.Mesh(
+        new THREE.OctahedronGeometry(1.16, 0),
+        new THREE.MeshPhysicalMaterial({
+          color: 0xeafff7,
+          roughness: 0.04,
+          metalness: 0.06,
+          transmission: 0.86,
+          ior: 1.56,
+          thickness: 1.65,
+          iridescence: 0.92,
+          iridescenceIOR: 1.38,
+          iridescenceThicknessRange: [180, 460],
+          clearcoat: 1.0,
+          clearcoatRoughness: 0.03,
+          reflectivity: 1.0,
+          fog: false
+        })
+      );
+      rootGroup.add(outerShell);
+
+      outerShell.add(new THREE.LineSegments(
+        new THREE.EdgesGeometry(new THREE.OctahedronGeometry(1.18, 0)),
+        new THREE.LineBasicMaterial({ color: 0xf3deb2, transparent: true, opacity: 0.88, fog: false })
+      ));
+
+      // Counter-rotating Fine Champagne-Gold Inner Geodesic Cage
+      const innerGoldCage = new THREE.LineSegments(
+        new THREE.EdgesGeometry(new THREE.IcosahedronGeometry(0.92, 0)),
+        new THREE.LineBasicMaterial({ color: 0xf0cf88, transparent: true, opacity: 0.62, fog: false })
+      );
+      rootGroup.add(innerGoldCage);
+
+      const coreCrystal = new THREE.Mesh(
+        new THREE.OctahedronGeometry(0.68, 0),
+        new THREE.MeshPhysicalMaterial({
+          color: 0x0a7a5a,
+          emissive: 0x064e3b,
+          emissiveIntensity: 1.05,
+          roughness: 0.1,
+          metalness: 0.32,
+          iridescence: 0.6,
+          clearcoat: 1.0,
+          fog: false
+        })
+      );
+      rootGroup.add(coreCrystal);
+
+      // 2. Three Precision Brushed-Brass Swiss Astrolabe Gimbal Rings (fog: false for razor-sharp speculars)
+      const brassMat = new THREE.MeshStandardMaterial({ color: 0xe2c382, roughness: 0.18, metalness: 0.96, fog: false });
+      const darkBrassMat = new THREE.MeshStandardMaterial({ color: 0x9b7e4a, roughness: 0.32, metalness: 0.9, fog: false });
+      const jewelMat = new THREE.MeshPhysicalMaterial({
+        color: 0x34d399, emissive: 0x059669, emissiveIntensity: 0.95, roughness: 0.06, clearcoat: 1.0, fog: false
+      });
+
+      const ringSpecs = [
+        { radius: 1.74, tube: 0.026, tiltX: 0.52, tiltZ: 0.16, speedY: 0.34, speedX: 0.11, ticks: 48 },
+        { radius: 2.28, tube: 0.021, tiltX: -0.66, tiltZ: 0.44, speedY: -0.22, speedX: 0.16, ticks: 60 },
+        { radius: 2.86, tube: 0.017, tiltX: 0.28, tiltZ: -0.56, speedY: 0.14, speedX: -0.13, ticks: 72 }
+      ];
+      const rings = ringSpecs.map((spec) => {
+        const g = new THREE.Group();
+        g.add(new THREE.Mesh(new THREE.TorusGeometry(spec.radius, spec.tube, 24, 148), brassMat));
+        g.add(new THREE.Mesh(new THREE.TorusGeometry(spec.radius - 0.08, 0.005, 10, 128), darkBrassMat));
+        const tickGeo = new THREE.BoxGeometry(0.012, 0.074, 0.012);
+        const majorGeo = new THREE.BoxGeometry(0.022, 0.135, 0.022);
+        for (let i = 0; i < spec.ticks; i++) {
+          const ang = (i / spec.ticks) * Math.PI * 2;
+          const isMajor = i % (spec.ticks / 4) === 0;
+          const tick = new THREE.Mesh(isMajor ? majorGeo : tickGeo, brassMat);
+          tick.position.set(Math.cos(ang) * spec.radius, Math.sin(ang) * spec.radius, 0);
+          tick.rotation.z = ang + Math.PI / 2;
+          g.add(tick);
+          if (isMajor) {
+            const jewel = new THREE.Mesh(new THREE.OctahedronGeometry(0.056, 0), jewelMat);
+            jewel.position.set(Math.cos(ang) * (spec.radius + 0.08), Math.sin(ang) * (spec.radius + 0.08), 0);
+            g.add(jewel);
+          }
+        }
+        g.rotation.set(spec.tiltX, 0, spec.tiltZ);
+        g.userData = spec;
+        rootGroup.add(g);
+        return g;
+      });
+
+      const scanRing = new THREE.Mesh(
+        new THREE.TorusGeometry(3.3, 0.022, 16, 128),
+        new THREE.MeshBasicMaterial({ color: 0x34d399, transparent: true, opacity: 0.0, fog: false })
+      );
+      scanRing.rotation.x = Math.PI / 2;
+      rootGroup.add(scanRing);
+
+      const pulseRing = new THREE.Mesh(
+        new THREE.RingGeometry(1.05, 1.18, 72),
+        new THREE.MeshBasicMaterial({ color: 0xf3deb2, side: THREE.DoubleSide, transparent: true, opacity: 0.0, fog: false })
+      );
+      rootGroup.add(pulseRing);
+
+      // 3. High-Contrast Archival Glass & Ivory Specimen Plaques (512x640, SRGBColorSpace, maxAnisotropy)
+      function makeSpecimenTexture(meta) {
+        const c = document.createElement("canvas");
+        c.width = 512; c.height = 640;
+        const ctx = c.getContext("2d");
+        const dark = meta.theme === "obsidian";
+
+        // Rich jewel-box background gradient
+        const bg = ctx.createLinearGradient(0, 0, 512, 640);
+        if (dark) {
+          bg.addColorStop(0, "#101b18");
+          bg.addColorStop(1, "#090f0e");
+        } else {
+          bg.addColorStop(0, "#fdfbf5");
+          bg.addColorStop(1, "#f2ecdd");
+        }
+        ctx.fillStyle = bg;
+        ctx.fillRect(0, 0, 512, 640);
+
+        // Bold top metallic-accent header ribbon
+        ctx.fillStyle = meta.accent;
+        ctx.fillRect(0, 0, 512, 30);
+
+        // Crisp double archival hairline frame
+        ctx.strokeStyle = dark ? "rgba(243, 222, 178, 0.65)" : "rgba(15, 20, 18, 0.34)";
+        ctx.lineWidth = 6;
+        ctx.strokeRect(10, 38, 492, 592);
+
+        // Oversized iconic Format Glyph (razor-sharp even from across the room)
+        ctx.fillStyle = dark ? "#f5e3be" : "#0e1513";
+        ctx.font = "bold 92px Georgia, serif";
+        ctx.fillText(meta.glyph, 36, 148);
+
+        // High-contrast coordinate badge pill
+        ctx.fillStyle = dark ? "rgba(52, 211, 153, 0.18)" : "rgba(11, 93, 71, 0.12)";
+        ctx.fillRect(36, 174, 440, 44);
+        ctx.fillStyle = dark ? "#6ee7b7" : "#065f46";
+        ctx.font = "bold 24px monospace";
+        ctx.fillText(`${meta.coord}   ·   ${meta.tokens} TOKENS`, 52, 204);
+
+        // Crisp filename
+        ctx.fillStyle = dark ? "#ffffff" : "#141518";
+        ctx.font = "bold 25px sans-serif";
+        ctx.fillText(meta.title, 36, 266);
+
+        // Bold high-contrast data visualization / redaction / table bars
+        for (let i = 0; i < 6; i++) {
+          const y = 306 + i * 44;
+          if (meta.kind === "secret" && (i === 1 || i === 3)) {
+            ctx.fillStyle = "#d97706";
+            ctx.fillRect(36, y, 440, 32);
+            ctx.fillStyle = "#ffffff";
+            ctx.font = "bold 20px monospace";
+            ctx.fillText("█ REDACTED · LOCAL SCRUB", 52, y + 23);
+          } else if (meta.kind === "conflict" && i === 2) {
+            ctx.fillStyle = "#ea580c";
+            ctx.fillRect(36, y, 440, 34);
+            ctx.fillStyle = "#ffffff";
+            ctx.font = "bold 22px monospace";
+            ctx.fillText("⚠ CONFLICT: $49 vs $59", 52, y + 24);
+          } else if (meta.kind === "csv") {
+            ctx.strokeStyle = dark ? "rgba(110, 231, 183, 0.45)" : "rgba(6, 95, 70, 0.38)";
+            ctx.lineWidth = 3;
+            ctx.strokeRect(36, y, 440, 30);
+            ctx.fillStyle = dark ? "#6ee7b7" : "#065f46";
+            ctx.fillRect(50, y + 10, 120, 10);
+            ctx.fillStyle = dark ? "#f3deb2" : "#141518";
+            ctx.fillRect(200, y + 10, 100, 10);
+            ctx.fillRect(330, y + 10, 124, 10);
+          } else {
+            const w = 220 + ((i * 89) % 210);
+            ctx.fillStyle = dark
+              ? (i % 2 === 0 ? "rgba(110, 231, 183, 0.72)" : "rgba(243, 222, 178, 0.55)")
+              : (i % 2 === 0 ? "rgba(15, 20, 18, 0.75)" : "rgba(6, 95, 70, 0.52)");
+            ctx.fillRect(36 + (meta.kind === "code" ? (i % 3) * 32 : 0), y + 4, w, 16);
+          }
+        }
+
+        // Bottom gold seal
+        ctx.fillStyle = dark ? "#f3deb2" : "#065f46";
+        ctx.font = "bold 20px monospace";
+        ctx.fillText("✦ VERIFIED PROVENANCE", 36, 598);
+
+        const tex = new THREE.CanvasTexture(c);
+        tex.anisotropy = maxAniso;
+        if (THREE.SRGBColorSpace) tex.colorSpace = THREE.SRGBColorSpace;
+        return tex;
+      }
+
+      const folioCatalog = [
+        { kind: "pdf", theme: "ivory", glyph: "PDF", title: "Annual_Report_2026.pdf", coord: "p.18", tokens: "412", accent: "#0b5d47", detail: "50-page locked PDF · Table verified (53 ms)" },
+        { kind: "code", theme: "obsidian", glyph: "AST", title: "contextforge/security.py", coord: "L42–88", tokens: "290", accent: "#d8b878", detail: "Python AST Skeleton · -68% token footprint" },
+        { kind: "csv", theme: "ivory", glyph: "CSV", title: "US_Ledger_100k.csv", coord: "100k ROWS", tokens: "540", accent: "#0b5d47", detail: "GB18030 streaming CSV · O(1) RAM (36 ms)" },
+        { kind: "email", theme: "obsidian", glyph: "EML", title: "Q4_Renewal_Thread.eml", coord: "MSG #01", tokens: "184", accent: "#c8a96e", detail: "MIME email thread · Header & reply chain" },
+        { kind: "secret", theme: "obsidian", glyph: "SSN", title: ".env.production", coord: "LINE 12", tokens: "96", accent: "#d97706", detail: "Auto-scrubbed OpenAI Key & US SSN locally" },
+        { kind: "conflict", theme: "ivory", glyph: "$49≠$59", title: "Pricing_Live_2026.html", coord: "SEC 2.1", tokens: "210", accent: "#ea580c", detail: "Price contradiction flagged vs Feb PDF" }
+      ];
+
+      const folioBaseMats = folioCatalog.map((m) =>
+        new THREE.MeshStandardMaterial({
+          map: makeSpecimenTexture(m),
+          roughness: 0.28,
+          metalness: 0.16,
+          emissive: new THREE.Color(m.theme === "obsidian" ? 0x0b1613 : 0x1a1710),
+          emissiveIntensity: 0.24,
+          fog: false
+        })
+      );
+
+      // 4. 18 Archival Specimen Plaques + Hairline Brushed-Brass Bezels + Curved Bezier Provenance Arcs
+      const FOLIO_COUNT = 18;
+      const folioGeo = new THREE.BoxGeometry(0.62, 0.78, 0.028);
+      const bezelEdgesGeo = new THREE.EdgesGeometry(new THREE.BoxGeometry(0.635, 0.795, 0.036));
+      const folios = [];
+
+      for (let i = 0; i < FOLIO_COUNT; i++) {
+        const meta = folioCatalog[i % folioCatalog.length];
+        const mat = folioBaseMats[i % folioBaseMats.length].clone();
+        const mesh = new THREE.Mesh(folioGeo, mat);
+
+        // Crisp brushed-brass hairline bezel on every plaque
+        const bezelMat = new THREE.LineBasicMaterial({ color: 0xe6cf9e, transparent: true, opacity: 0.85, fog: false });
+        const bezel = new THREE.LineSegments(bezelEdgesGeo, bezelMat);
+        mesh.add(bezel);
+
+        const phi = Math.acos(1 - (2 * (i + 0.5)) / FOLIO_COUNT);
+        const theta = Math.PI * (1 + Math.sqrt(5)) * i;
+        const baseR = 3.35 + (i % 3) * 0.56;
+        mesh.userData = {
+          index: i, meta, phi, theta, baseR, speed: 0.11 + (i % 4) * 0.028, phase: i * 0.72,
+          distillAnim: 0, distilled: false, bezelMat, ctrlPt: new THREE.Vector3()
+        };
+        rootGroup.add(mesh);
+        folios.push(mesh);
+      }
+
+      // Curved Quadratic Bezier Provenance Light Arcs (18 arcs × 16 segments)
+      const ARC_SEGS = 16;
+      const arcPos = new Float32Array(FOLIO_COUNT * ARC_SEGS * 2 * 3);
+      const arcCol = new Float32Array(FOLIO_COUNT * ARC_SEGS * 2 * 3);
+      const arcGeo = new THREE.BufferGeometry();
+      arcGeo.setAttribute("position", new THREE.BufferAttribute(arcPos, 3));
+      arcGeo.setAttribute("color", new THREE.BufferAttribute(arcCol, 3));
+      const arcLines = new THREE.LineSegments(
+        arcGeo,
+        new THREE.LineBasicMaterial({ vertexColors: true, transparent: true, opacity: 0.52, blending: THREE.AdditiveBlending, fog: false })
+      );
+      rootGroup.add(arcLines);
+
+      // 54 Luminous Data Sparks gliding smoothly along the Quadratic Bezier arcs
+      const SPARK_COUNT = 54;
+      const sparkPos = new Float32Array(SPARK_COUNT * 3);
+      const sparkGeo = new THREE.BufferGeometry();
+      sparkGeo.setAttribute("position", new THREE.BufferAttribute(sparkPos, 3));
+      const sparks = new THREE.Points(
+        sparkGeo,
+        new THREE.PointsMaterial({ color: 0x6ee7b7, size: 0.085, transparent: true, opacity: 0.92, blending: THREE.AdditiveBlending, fog: false })
+      );
+      rootGroup.add(sparks);
+
+      // Conflict Tension Arc + 5 AI Satellites (fog: false)
+      const conflictCurvePts = new Float32Array(32 * 3);
+      const conflictGeo = new THREE.BufferGeometry();
+      conflictGeo.setAttribute("position", new THREE.BufferAttribute(conflictCurvePts, 3));
+      const conflictLine = new THREE.Line(
+        conflictGeo,
+        new THREE.LineBasicMaterial({ color: 0xf59e0b, transparent: true, opacity: 0.0, fog: false })
+      );
+      rootGroup.add(conflictLine);
+
+      const satNodes = [];
+      const satGeo = new THREE.OctahedronGeometry(0.22, 0);
+      const satMat = new THREE.MeshPhysicalMaterial({
+        color: 0xf6f3ec, emissive: 0x0b5d47, emissiveIntensity: 0.85, roughness: 0.14, metalness: 0.55, clearcoat: 1.0, transparent: true, opacity: 0.0, fog: false
+      });
+      for (let i = 0; i < 5; i++) {
+        const s = new THREE.Mesh(satGeo, satMat);
+        rootGroup.add(s);
+        satNodes.push(s);
+      }
+
+      // Distant Observatory Starlight Dust (fog: true for deep perspective)
+      const dustCount = 260;
+      const dustPos = new Float32Array(dustCount * 3);
+      for (let i = 0; i < dustCount; i++) {
+        dustPos[i * 3] = (Math.random() - 0.5) * 34;
+        dustPos[i * 3 + 1] = (Math.random() - 0.5) * 18;
+        dustPos[i * 3 + 2] = (Math.random() - 0.5) * 26 - 3;
+      }
+      const dustGeo = new THREE.BufferGeometry();
+      dustGeo.setAttribute("position", new THREE.BufferAttribute(dustPos, 3));
+      const dust = new THREE.Points(
+        dustGeo,
+        new THREE.PointsMaterial({ color: 0xe6cf9e, size: 0.045, transparent: true, opacity: 0.48, fog: true })
+      );
+      scene.add(dust);
+
+      // Raycaster + Drag + Zoom Interaction
+      const raycaster = new THREE.Raycaster();
+      const pointerNDC = new THREE.Vector2(-10, -10);
+      let hoveredFolio = null;
+      let isDragging = false;
+      let prevX = 0, prevY = 0;
+      let targetRotY = 0.25, targetRotX = 0.12;
+      let currentRotY = 0.25, currentRotX = 0.12;
+      let hoverOffsetX = 0, hoverOffsetY = 0;
+      let dragDistance = 0;
+
+      function updatePointerNDC(e) {
+        const rect = stage.getBoundingClientRect();
+        if (rect.width <= 0 || rect.height <= 0) return;
+        const nx = (e.clientX - rect.left) / rect.width;
+        const ny = (e.clientY - rect.top) / rect.height;
+        pointerNDC.x = nx * 2 - 1;
+        pointerNDC.y = -(ny * 2 - 1);
+        hoverOffsetX = (nx - 0.5) * 0.28;
+        hoverOffsetY = (ny - 0.5) * 0.18;
+      }
+
+      stage.addEventListener("pointerdown", (e) => {
+        if (e.target.closest("button") || e.target.closest("input") || e.target.closest(".theater-copy") || e.target.closest(".theater-dock")) return;
+        isDragging = true;
+        dragDistance = 0;
+        prevX = e.clientX;
+        prevY = e.clientY;
+        userInteracted = true;
+        updatePointerNDC(e);
+      });
+
+      stage.addEventListener("pointerleave", () => {
+        pointerNDC.set(-10, -10);
+        hoveredFolio = null;
+        if (hoverPin) hoverPin.classList.remove("visible");
+      });
+
+      stage.addEventListener("wheel", (e) => {
+        if (!e.ctrlKey && !e.metaKey) return;
+        e.preventDefault();
+        targetCamZ = Math.max(7.4, Math.min(13.8, targetCamZ + e.deltaY * 0.01));
+      }, { passive: false });
+
+      window.addEventListener("pointermove", (e) => {
+        updatePointerNDC(e);
+        if (!isDragging) return;
+        const dx = e.clientX - prevX;
+        const dy = e.clientY - prevY;
+        dragDistance += Math.abs(dx) + Math.abs(dy);
+        targetRotY += dx * 0.008;
+        targetRotX = Math.max(-0.75, Math.min(0.75, targetRotX + dy * 0.006));
+        prevX = e.clientX;
+        prevY = e.clientY;
+      });
+
+      window.addEventListener("pointerup", () => {
+        if (isDragging && dragDistance < 6) {
+          if (hoveredFolio) {
+            hoveredFolio.userData.distillAnim = 1.0;
+            if (!hoveredFolio.userData.distilled) {
+              hoveredFolio.userData.distilled = true;
+              distilledCount += 1;
+              if (counterEl) counterEl.textContent = `ARCHIVAL PRISM · ${distilledCount}/${FOLIO_COUNT} DISTILLED`;
+            }
+            forgePulse = Math.max(forgePulse, 0.55);
+          } else {
+            forgePulse = 1.0;
+          }
+        }
+        isDragging = false;
+      });
+
+      function resize() {
+        const w = stage.clientWidth || window.innerWidth;
+        const h = stage.clientHeight || 680;
+        renderer.setSize(w, h, false);
+        camera.aspect = w / h;
+        camera.updateProjectionMatrix();
+        if (w >= 920) {
+          worldAnchor.position.set(2.15, 0.15, 0);
+          targetCamZ = 10.4;
+        } else {
+          worldAnchor.position.set(0, 1.55, 0);
+          targetCamZ = 11.4;
+        }
+      }
+      resize();
+      window.addEventListener("resize", resize);
+      if (typeof ResizeObserver !== "undefined") {
+        new ResizeObserver(resize).observe(stage);
+      }
+
+      const reducedMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      const clock = new THREE.Clock();
+      const targetPos = new THREE.Vector3();
+      const projVec = new THREE.Vector3();
+      const tmpVec = new THREE.Vector3();
+      const qCamLocal = new THREE.Quaternion();
+      const qTilt = new THREE.Quaternion();
+      const invRootQuat = new THREE.Quaternion();
+
+      function evalQuadBezier(out, ctrl, end, t) {
+        const u = 1 - t;
+        const b1 = 2 * u * t;
+        const b2 = t * t;
+        out.set(b1 * ctrl.x + b2 * end.x, b1 * ctrl.y + b2 * end.y, b1 * ctrl.z + b2 * end.z);
+      }
+
+      function animate() {
+        requestAnimationFrame(animate);
+        const dt = Math.min(clock.getDelta(), 0.05);
+        const elapsed = clock.getElapsedTime();
+        const speedMul = reducedMotion ? 0.15 : 1.0;
+
+        distillSmooth += (distillTarget - distillSmooth) * 0.07;
+        currentCamZ += (targetCamZ - currentCamZ) * 0.06;
+        camera.position.z = currentCamZ;
+
+        if (!isDragging) {
+          targetRotY += dt * (hoveredFolio ? 0.02 : 0.11) * speedMul;
+        }
+        currentRotY += (targetRotY + hoverOffsetX - currentRotY) * 0.06;
+        currentRotX += (targetRotX + hoverOffsetY - currentRotX) * 0.06;
+        rootGroup.rotation.y = currentRotY;
+        rootGroup.rotation.x = currentRotX;
+        observatoryFloor.rotation.y = elapsed * 0.025 * speedMul;
+
+        // Raycast hover detection on 18 archival specimen plaques
+        if (!isDragging && pointerNDC.x > -2) {
+          raycaster.setFromCamera(pointerNDC, camera);
+          const hits = raycaster.intersectObjects(folios, false);
+          hoveredFolio = hits.length ? hits[0].object : null;
+          stage.style.cursor = hoveredFolio ? "pointer" : "grab";
+        } else if (isDragging) {
+          hoveredFolio = null;
+          stage.style.cursor = "grabbing";
+        }
+
+        if (hoveredFolio && hoverPin) {
+          hoveredFolio.getWorldPosition(projVec);
+          projVec.project(camera);
+          const sx = (projVec.x * 0.5 + 0.5) * stage.clientWidth;
+          const sy = (-projVec.y * 0.5 + 0.5) * stage.clientHeight;
+          hoverPin.style.left = `${Math.max(110, Math.min(stage.clientWidth - 110, sx))}px`;
+          hoverPin.style.top = `${Math.max(85, Math.min(stage.clientHeight - 105, sy))}px`;
+          const m = hoveredFolio.userData.meta;
+          if (pinFileName) pinFileName.textContent = m.title;
+          if (pinCoord) pinCoord.textContent = m.coord;
+          if (pinDetail) pinDetail.textContent = m.detail;
+          if (pinCta) pinCta.textContent = hoveredFolio.userData.distilled ? "✓ Indexed in Context Pack" : "Click plaque to distill into core →";
+          hoverPin.classList.add("visible");
+        } else if (hoverPin) {
+          hoverPin.classList.remove("visible");
+        }
+
+        if (forgePulse > 0.001) {
+          forgePulse = Math.max(0, forgePulse - dt * 0.65);
+          pulseRing.scale.setScalar(1 + (1 - forgePulse) * 4.2);
+          pulseRing.material.opacity = forgePulse * 0.85;
+          pulseRing.lookAt(camera.position);
+        } else {
+          pulseRing.material.opacity = 0;
+        }
+
+        // Triple-layer optical prism animation
+        outerShell.rotation.y = elapsed * 0.28 * speedMul + forgePulse * 2.2;
+        outerShell.rotation.x = Math.sin(elapsed * 0.55) * 0.16;
+        innerGoldCage.rotation.y = -elapsed * 0.42 * speedMul;
+        innerGoldCage.rotation.z = elapsed * 0.18 * speedMul;
+        coreCrystal.rotation.y = -elapsed * 0.56 * speedMul;
+        const coreScale = 1 + Math.sin(elapsed * 1.8) * 0.035 + forgePulse * 0.22 + distillSmooth * 0.12;
+        outerShell.scale.setScalar(coreScale);
+        innerGoldCage.scale.setScalar(coreScale);
+        coreCrystal.scale.setScalar(coreScale);
+        haloSprite.scale.setScalar(7.2 + Math.sin(elapsed * 1.6) * 0.45 + forgePulse * 2.2);
+
+        const targetEmissive = activeMode === "conflicts" ? 0x92400e : 0x065f46;
+        coreCrystal.material.emissive.lerp(new THREE.Color(targetEmissive), 0.06);
+
+        const ringTightness = 1.0 - distillSmooth * 0.26;
+        rings.forEach((r) => {
+          const sp = r.userData;
+          const boost = 1 + forgePulse * 3.8 + distillSmooth * 0.9;
+          r.rotation.y += dt * sp.speedY * boost * speedMul;
+          r.rotation.x += dt * sp.speedX * boost * speedMul;
+          r.scale.setScalar(r.scale.x + (ringTightness - r.scale.x) * 0.07);
+        });
+
+        const scanTargetOp = activeMode === "privacy" ? 0.92 : 0.0;
+        scanRing.material.opacity += (scanTargetOp - scanRing.material.opacity) * 0.08;
+        scanRing.position.y = Math.sin(elapsed * 2.1) * 2.35;
+
+        // Precompute rootGroup inverse quaternion for crisp camera-facing Soft Billboarding
+        rootGroup.updateMatrixWorld();
+        invRootQuat.copy(rootGroup.quaternion).invert();
+
+        const aPos = arcGeo.attributes.position.array;
+        const aCol = arcGeo.attributes.color.array;
+
+        folios.forEach((f, i) => {
+          const u = f.userData;
+          if (u.distillAnim > 0) u.distillAnim = Math.max(0, u.distillAnim - dt * 1.4);
+
+          const ang = u.theta + elapsed * u.speed * speedMul;
+          const rawR = u.baseR + (activeMode === "privacy" && u.meta.kind === "secret" ? 0.65 : 0);
+          const rawX = rawR * Math.sin(u.phi) * Math.cos(ang);
+          const rawY = rawR * Math.cos(u.phi) * 0.78 + Math.sin(elapsed + u.phase) * 0.2;
+          const rawZ = rawR * Math.sin(u.phi) * Math.sin(ang);
+
+          const ringIdx = Math.floor(i / 6);
+          const subAng = (i % 6) * (Math.PI / 3) + elapsed * 0.32 * speedMul;
+          const distX = Math.cos(subAng) * 1.92;
+          const distY = (ringIdx - 1) * 0.88;
+          const distZ = Math.sin(subAng) * 1.92;
+
+          if (u.distillAnim > 0.05) {
+            targetPos.set(rawX * 0.14, rawY * 0.14, rawZ * 0.14);
+          } else if (forgePulse > 0.28) {
+            const col = (i % 3) - 1;
+            const row = Math.floor(i / 3) - 2.5;
+            targetPos.set(col * 0.74, row * 0.42, 1.75);
+          } else if (activeMode === "conflicts" && (i === 5 || i === 11)) {
+            targetPos.set(i === 5 ? -1.78 : 1.78, 0.16, 2.75);
+          } else {
+            const tMorph = distillSmooth;
+            targetPos.set(
+              rawX + (distX - rawX) * tMorph,
+              rawY + (distY - rawY) * tMorph,
+              rawZ + (distZ - rawZ) * tMorph
+            );
+          }
+
+          f.position.lerp(targetPos, 0.08);
+
+          // Soft Billboarding: always keep crisp printed face oriented toward camera with subtle architectural tilt
+          qCamLocal.copy(invRootQuat).multiply(camera.quaternion);
+          const tiltY = Math.max(-0.26, Math.min(0.26, f.position.x * 0.065));
+          const tiltX = Math.max(-0.18, Math.min(0.18, -f.position.y * 0.055));
+          qTilt.setFromEuler(new THREE.Euler(tiltX, tiltY, 0));
+          qCamLocal.multiply(qTilt);
+          f.quaternion.slerp(qCamLocal, 0.14);
+
+          const isHovered = f === hoveredFolio;
+          const scTarget = isHovered ? 1.32
+            : (activeMode === "conflicts" && (i === 5 || i === 11) ? 1.34
+            : (1.0 - distillSmooth * 0.18));
+          f.scale.lerp(new THREE.Vector3(scTarget, scTarget, scTarget), 0.12);
+
+          // Crisp highlight on hover / distilled state
+          const baseEm = u.meta.theme === "obsidian" ? 0.24 : 0.2;
+          const emTarget = isHovered ? 0.62 : (u.distilled ? 0.34 : baseEm);
+          f.material.emissive.setHex(isHovered ? 0x6e5428 : (u.distilled ? 0x0b5d47 : (u.meta.theme === "obsidian" ? 0x0b1613 : 0x1a1710)));
+          f.material.emissiveIntensity += (emTarget - f.material.emissiveIntensity) * 0.12;
+          u.bezelMat.color.setHex(isHovered ? 0xffffff : (u.distilled ? 0x6ee7b7 : 0xe6cf9e));
+          u.bezelMat.opacity = isHovered ? 1.0 : 0.85;
+
+          // Compute graceful curved Bezier control point bowing gently around the astrolabe
+          u.ctrlPt.set(
+            f.position.x * 0.5 - f.position.z * 0.24,
+            f.position.y * 0.5 + 0.45 * (i % 2 === 0 ? 1 : -1),
+            f.position.z * 0.5 + f.position.x * 0.24
+          );
+
+          // Fill curved Bezier arc vertices + gold-to-emerald gradient colors
+          const arcBase = i * ARC_SEGS * 6;
+          for (let s = 0; s < ARC_SEGS; s++) {
+            const t0 = s / ARC_SEGS;
+            const t1 = (s + 1) / ARC_SEGS;
+            const off = arcBase + s * 6;
+            evalQuadBezier(tmpVec, u.ctrlPt, f.position, t0);
+            aPos[off] = tmpVec.x; aPos[off + 1] = tmpVec.y; aPos[off + 2] = tmpVec.z;
+            evalQuadBezier(tmpVec, u.ctrlPt, f.position, t1);
+            aPos[off + 3] = tmpVec.x; aPos[off + 4] = tmpVec.y; aPos[off + 5] = tmpVec.z;
+
+            // Emerald near core (t=0) -> Warm Champagne Gold near plaque (t=1)
+            const boost = isHovered ? 1.35 : 0.92;
+            const r0 = Math.min(1, (0.12 + 0.82 * t0) * boost);
+            const g0 = Math.min(1, (0.85 - 0.08 * t0) * boost);
+            const b0 = Math.min(1, (0.62 - 0.14 * t0) * boost);
+            const r1 = Math.min(1, (0.12 + 0.82 * t1) * boost);
+            const g1 = Math.min(1, (0.85 - 0.08 * t1) * boost);
+            const b1 = Math.min(1, (0.62 - 0.14 * t1) * boost);
+            aCol[off] = r0; aCol[off + 1] = g0; aCol[off + 2] = b0;
+            aCol[off + 3] = r1; aCol[off + 4] = g1; aCol[off + 5] = b1;
+          }
+        });
+        arcGeo.attributes.position.needsUpdate = true;
+        arcGeo.attributes.color.needsUpdate = true;
+
+        // 54 Luminous Data Sparks gliding directly along the Quadratic Bezier arcs
+        const sArr = sparkGeo.attributes.position.array;
+        const outward = activeMode === "deliver";
+        for (let s = 0; s < SPARK_COUNT; s++) {
+          const folio = folios[s % FOLIO_COUNT];
+          const rawT = ((elapsed * 0.46 + s * 0.17) % 1.0);
+          const prog = outward ? rawT : (1.0 - rawT);
+          evalQuadBezier(tmpVec, folio.userData.ctrlPt, folio.position, prog);
+          sArr[s * 3] = tmpVec.x;
+          sArr[s * 3 + 1] = tmpVec.y;
+          sArr[s * 3 + 2] = tmpVec.z;
+        }
+        sparkGeo.attributes.position.needsUpdate = true;
+
+        const cOpTarget = activeMode === "conflicts" ? 0.96 : 0.0;
+        conflictLine.material.opacity += (cOpTarget - conflictLine.material.opacity) * 0.08;
+        if (conflictLine.material.opacity > 0.02) {
+          const pA = folios[5].position;
+          const pB = folios[11].position;
+          const cArr = conflictGeo.attributes.position.array;
+          for (let k = 0; k < 32; k++) {
+            const t = k / 31;
+            const arc = Math.sin(t * Math.PI) * (0.78 + Math.sin(elapsed * 5 + t * 8) * 0.07);
+            cArr[k * 3] = pA.x + (pB.x - pA.x) * t;
+            cArr[k * 3 + 1] = pA.y + (pB.y - pA.y) * t + arc;
+            cArr[k * 3 + 2] = pA.z + (pB.z - pA.z) * t;
+          }
+          conflictGeo.attributes.position.needsUpdate = true;
+        }
+
+        const satTargetOp = activeMode === "deliver" ? 0.96 : 0.0;
+        satMat.opacity += (satTargetOp - satMat.opacity) * 0.08;
+        satNodes.forEach((s, idx) => {
+          const a = (idx / 5) * Math.PI * 2 + elapsed * 0.42;
+          s.position.set(Math.cos(a) * 3.7, Math.sin(elapsed * 1.1 + idx) * 0.62, Math.sin(a) * 3.7);
+          s.rotation.y = elapsed * 1.2 + idx;
+        });
+
+        dust.rotation.y = elapsed * 0.02 * speedMul;
+        renderer.render(scene, camera);
+      }
+
+      animate();
+    })();
+  </script>
+  <script src="/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en-US">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LLM Token Counter & Context Window Budget Calculator | ContextForge</title>
+  <meta name="description" content="Calculate token usage and context window utilization across Claude Sonnet 5.5, GPT-6.2, Gemini 4 Neon, and Local Ollama models with transparent tokenizer disclosure." />
+  <link rel="canonical" href="https://waterdolphinkiller.github.io/ai-context-workbench/llm-token-counter" />
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="en_US" />
+  <meta property="og:title" content="Llm Token Counter | ContextForge" />
+  <meta property="og:url" content="https://waterdolphinkiller.github.io/ai-context-workbench/llm-token-counter" />
+  <meta property="og:image" content="https://waterdolphinkiller.github.io/ai-context-workbench/og-preview.svg" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="stylesheet" href="/styles.css" />
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "LLM Token Counter & Context Window Budget Calculator", "applicationCategory": "DeveloperApplication", "operatingSystem": "Web, macOS, Linux, Windows", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "description": "Calculate token usage and context window utilization across Claude Sonnet 5.5, GPT-6.2, Gemini 4 Neon, and Local Ollama models with transparent tokenizer disclosure."}</script>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="/"><span class="brand-mark">CF</span><span>ContextForge</span><span class="brand-tag">Local-First</span></a>
+    <div class="topbar-controls">
+      <a class="btn btn-sm btn-primary" href="/">Open Full Workbench</a>
+    </div>
+  </header>
+  <main class="home-shell">
+    <div class="hero-eyebrow">STANDALONE LOCAL TOOL · AI CONTEXT WORKBENCH</div>
+    <h1 class="hero-title" style="font-size:32px;">LLM Token Counter — Model-Aware Context Budget</h1>
+    <p class="hero-sub">Calculate token usage and context window utilization across Claude Sonnet 5.5, GPT-6.2, Gemini 4 Neon, and Local Ollama models with transparent tokenizer disclosure.</p>
+    <script src="/tools/tool-engine.js"></script>
+    
+        <div class="card">
+          <h4>Model-Aware Token Counter (Runs 100% Locally)</h4>
+          <select id="toolProfile" class="select" style="max-width:280px;margin-bottom:8px;">
+            <option value="claude-sonnet-5.5">Claude Sonnet 5.5 (1M)</option>
+            <option value="gpt-6.2">GPT-6.2 Astra / Sol (1M)</option>
+            <option value="gemini-4-neon">Gemini 4 Neon (1M)</option>
+            <option value="llama-3-local-8k">Local Ollama / Llama 3 (8K)</option>
+          </select>
+          <textarea id="toolInput" class="textarea"># Context Budget Test
+Paste any document, prompt, or code snippet here to see calibrated token usage across model families.</textarea>
+          <div id="tokenStats" class="card" style="margin-top:10px;background:var(--bg-canvas);"></div>
+        </div>
+        <script>
+          function updateTok() {
+            const txt = document.getElementById('toolInput').value;
+            const pid = document.getElementById('toolProfile').value;
+            const p = ContextForgeTool.PROFILES[pid];
+            const tok = ContextForgeTool.estimateTokens(txt, pid);
+            const pct = ((tok / p.window) * 100).toFixed(3);
+            document.getElementById('tokenStats').innerHTML =
+              '<div class="kv-row"><span>Model Profile</span><strong class="mono">' + p.name + '</strong></div>' +
+              '<div class="kv-row"><span>Estimated Tokens</span><strong class="mono">' + tok.toLocaleString() + ' (calibrated estimate)</strong></div>' +
+              '<div class="kv-row"><span>Characters / Words</span><span class="mono">' + txt.length.toLocaleString() + ' / ' + (txt.trim() ? txt.trim().split(/\s+/).length : 0) + '</span></div>' +
+              '<div class="kv-row"><span>Context Window Used</span><strong class="mono">' + pct + '%</strong></div>';
+          }
+          document.getElementById('toolInput').oninput = updateTok;
+          document.getElementById('toolProfile').onchange = updateTok;
+          updateTok();
+        </script>
+    <section class="sample-grid" style="margin-top:24px;">
+      <div class="card"><h4>AI Workflow Use Case</h4><p style="margin:0;color:var(--ink-secondary);">Sizing prompts, checking whether a research bundle fits in 8K/128K/200K/1M windows, and planning compression.</p></div>
+      <div class="card"><h4>Privacy &amp; Local-First Guarantee</h4><p style="margin:0;color:var(--ink-secondary);">Files stay on your machine. Remote AI calls are off by default, and exports automatically redact detected API keys.</p></div>
+    </section>
+    <section style="margin-top:24px;">
+      <h3 style="font-size:16px;">Frequently Asked Questions</h3>
+      <div class="card"><h4>Are token counts exact for every model?</h4><p style="margin:0;color:var(--ink-secondary);">No — and we never pretend they are. OpenAI models use exact BPE when tiktoken is installed; other families show calibrated multilingual estimates explicitly labeled as estimated.</p></div>
+<div class="card"><h4>Does it support CJK text?</h4><p style="margin:0;color:var(--ink-secondary);">Yes. CJK characters are weighted separately (~1.45 tokens/char) from Latin/code text for realistic estimates.</p></div>
+    </section>
+    <section class="tools-strip">
+      <h3>Related ContextForge Tools</h3>
+      <div class="tools-links"><a class="tool-chip" href="/pdf-to-markdown">Pdf To Markdown</a>
+<a class="tool-chip" href="/pdf-to-text">Pdf To Text</a>
+<a class="tool-chip" href="/url-to-markdown">Url To Markdown</a>
+<a class="tool-chip" href="/website-to-markdown">Website To Markdown</a>
+<a class="tool-chip" href="/youtube-transcript-generator">Youtube Transcript Generator</a>
+<a class="tool-chip" href="/llm-token-counter">Llm Token Counter</a>
+<a class="tool-chip" href="/json-formatter">Json Formatter</a>
+<a class="tool-chip" href="/text-chunker">Text Chunker</a>
+<a class="tool-chip" href="/docx-to-markdown">Docx To Markdown</a>
+<a class="tool-chip" href="/markdown-to-pdf">Markdown To Pdf</a></div>
+    </section>
+  </main>
+</body>
+</html>

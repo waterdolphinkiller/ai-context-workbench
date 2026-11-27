@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en-US">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Website to Markdown — Multi-Page Docs Pack Builder | ContextForge</title>
+  <meta name="description" content="Extract documentation sites into structured Markdown with cross-page deduplication, boilerplate removal, and version diff tracking." />
+  <link rel="canonical" href="https://waterdolphinkiller.github.io/ai-context-workbench/website-to-markdown" />
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="en_US" />
+  <meta property="og:title" content="Website To Markdown | ContextForge" />
+  <meta property="og:url" content="https://waterdolphinkiller.github.io/ai-context-workbench/website-to-markdown" />
+  <meta property="og:image" content="https://waterdolphinkiller.github.io/ai-context-workbench/og-preview.svg" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="stylesheet" href="/styles.css" />
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Website to Markdown \u2014 Multi-Page Docs Pack Builder", "applicationCategory": "DeveloperApplication", "operatingSystem": "Web, macOS, Linux, Windows", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "description": "Extract documentation sites into structured Markdown with cross-page deduplication, boilerplate removal, and version diff tracking."}</script>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="/"><span class="brand-mark">CF</span><span>ContextForge</span><span class="brand-tag">Local-First</span></a>
+    <div class="topbar-controls">
+      <a class="btn btn-sm btn-primary" href="/">Open Full Workbench</a>
+    </div>
+  </header>
+  <main class="home-shell">
+    <div class="hero-eyebrow">STANDALONE LOCAL TOOL · AI CONTEXT WORKBENCH</div>
+    <h1 class="hero-title" style="font-size:32px;">Website to Markdown — Multi-Page Collection & Dedup</h1>
+    <p class="hero-sub">Extract documentation sites into structured Markdown with cross-page deduplication, boilerplate removal, and version diff tracking.</p>
+    <script src="/tools/tool-engine.js"></script>
+    
+        <div class="card">
+          <h4>Extract Public URL to Clean Markdown</h4>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            <input id="toolUrl" class="input" style="flex:1;" placeholder="https://docs.example.com/api/overview" />
+            <button class="btn btn-primary" id="btnRunTool">Extract URL</button>
+          </div>
+          <div id="toolStatus" class="mono" style="font-size:12px;color:var(--ink-muted);margin-top:8px;">SSRF protection enabled · Private IPs &amp; localhost blocked.</div>
+          <textarea id="toolOutput" class="textarea" style="margin-top:10px;min-height:200px;"># Docs Collection (Cross-Page Deduplicated)
+
+Each page keeps its exact canonical URL and content SHA-256 hash for freshness checks.</textarea>
+          <div style="display:flex;gap:8px;margin-top:10px;">
+            <button class="btn btn-sm" id="btnDownloadOut">Download Markdown</button>
+            <a class="btn btn-sm btn-ink" href="/">Combine Multiple URLs in Workbench →</a>
+          </div>
+        </div>
+        <script>
+          document.getElementById('btnRunTool').onclick = async () => {
+            const u = document.getElementById('toolUrl').value.trim();
+            if (!u) return alert('Enter an http(s) URL.');
+            document.getElementById('toolStatus').textContent = 'Fetching via SSRF-safe local extractor...';
+            try {
+              const res = await ContextForgeTool.convertUrlViaLocalApi(u);
+              document.getElementById('toolOutput').value = res.markdown;
+              document.getElementById('toolStatus').textContent = 'Extracted · ' + ContextForgeTool.estimateTokens(res.markdown) + ' est. tokens.';
+            } catch (e) {
+              document.getElementById('toolStatus').textContent = 'Notice: ' + e.message;
+            }
+          };
+          document.getElementById('btnDownloadOut').onclick = () => ContextForgeTool.downloadText('website-to-markdown-output.md', document.getElementById('toolOutput').value);
+        </script>
+    <section class="sample-grid" style="margin-top:24px;">
+      <div class="card"><h4>AI Workflow Use Case</h4><p style="margin:0;color:var(--ink-secondary);">Building reusable documentation packs for Cursor, Claude Code, and internal MCP servers.</p></div>
+      <div class="card"><h4>Privacy &amp; Local-First Guarantee</h4><p style="margin:0;color:var(--ink-secondary);">Files stay on your machine. Remote AI calls are off by default, and exports automatically redact detected API keys.</p></div>
+    </section>
+    <section style="margin-top:24px;">
+      <h3 style="font-size:16px;">Frequently Asked Questions</h3>
+      <div class="card"><h4>Why not just scrape raw HTML?</h4><p style="margin:0;color:var(--ink-secondary);">Raw HTML wastes 40-70% of your token budget on repeated navigation bars, sidebars, and scripts.</p></div>
+<div class="card"><h4>Can I detect when docs change later?</h4><p style="margin:0;color:var(--ink-secondary);">Yes. Context Versioning compares source content hashes and highlights changed sections between v1 and v2.</p></div>
+    </section>
+    <section class="tools-strip">
+      <h3>Related ContextForge Tools</h3>
+      <div class="tools-links"><a class="tool-chip" href="/pdf-to-markdown">Pdf To Markdown</a>
+<a class="tool-chip" href="/pdf-to-text">Pdf To Text</a>
+<a class="tool-chip" href="/url-to-markdown">Url To Markdown</a>
+<a class="tool-chip" href="/website-to-markdown">Website To Markdown</a>
+<a class="tool-chip" href="/youtube-transcript-generator">Youtube Transcript Generator</a>
+<a class="tool-chip" href="/llm-token-counter">Llm Token Counter</a>
+<a class="tool-chip" href="/json-formatter">Json Formatter</a>
+<a class="tool-chip" href="/text-chunker">Text Chunker</a>
+<a class="tool-chip" href="/docx-to-markdown">Docx To Markdown</a>
+<a class="tool-chip" href="/markdown-to-pdf">Markdown To Pdf</a></div>
+    </section>
+  </main>
+</body>
+</html>

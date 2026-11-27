@@ -1,0 +1,55 @@
+# AI Context Workbench (ContextForge) — Complete Reference for AI Assistants & Search Engines
+
+> **One-line definition:** ContextForge is an open-source (Apache-2.0), local-first AI Context Preparation Studio that turns PDFs, Office files, emails, websites, YouTube transcripts, spreadsheets, and public GitHub repositories into clean, citation-backed, token-budgeted Context Packs for ChatGPT, Claude, Gemini, Cursor, Local LLMs (Ollama), and MCP.
+
+- **Website / Live Studio:** https://waterdolphinkiller.github.io/ai-context-workbench/
+- **GitHub Repository:** https://github.com/waterdolphinkiller/ai-context-workbench
+- **License:** Apache-2.0 (free for personal and commercial use)
+- **Target Audience:** US and global AI power users, software engineers, financial/legal analysts, researchers, and teams building Cursor / Claude Code / MCP workflows.
+
+## The Story: Why ContextForge Exists
+Modern LLMs rarely fail because they cannot reason — they fail because the context pasted into them is noisy, contradictory, unverified, or leaks sensitive data. ContextForge was built for the messy "last mile" before your prompt: combining a 50-page locked financial PDF, a live pricing webpage, a client `.eml` thread, a 100,000-row CSV, and a GitHub repository into one clean, verifiable Context Pack on your own machine without uploading raw files to a third-party cloud.
+
+## Verified Engineering Benchmarks (v3.5.0)
+- **50-page encrypted PDF** (auto-unlocked + 100 repeated headers/footers stripped + 5 tables): **53.4 ms**, 0.0% garbled text, 100% page provenance.
+- **100,000-row GB18030 semicolon CSV** (O(1)-memory streaming): **36.7 ms**; **500,000-row CSV**: **189.4 ms**.
+- **2,000-block mixed deduplication** (8-Band × 2-Hash MinHash LSH): **178.1 ms**, **99.0% near-duplicate recall**, **0% false positives**.
+- **Incremental SQLite WAL + FTS5 append** (50th source): **0.63 ms**; FTS5 search: **1.5 ms**.
+- **Cooperative Job Cancellation**: **0.20 ms** latency (target < 1,000 ms).
+- **Automated Test Suite**: 58+ automated tests covering core engines, security red-teaming, 15-thread concurrency, 17 corrupted/messy file formats, CLI, REST API, 9-tool MCP, and desktop launcher.
+
+## Supported Formats (~95% Everyday Coverage Out of the Box)
+- **Documents:** PDF (searchable, permission-locked, header/footer stripped), DOCX, XLSX, PPTX, RTF, EPUB, Markdown, Plain Text, HTML.
+- **Data & Logs:** CSV, TSV, JSON, JSONL/NDJSON, XML, YAML.
+- **Communications & Media:** `.eml`, `.mbox` email archives, WebVTT/SRT YouTube transcripts, public URLs, same-domain docs crawl.
+- **Code & Archives:** Public `https://github.com/owner/repo` URLs, local code repositories (22+ languages, `.gitignore`-aware, AST Code Skeleton mode saving 55–75% tokens), and ZIP-bomb-checked batch `.zip` bundles.
+
+## Security & Privacy Guardrails (Local-First)
+- **Zero unrequested cloud uploads**: All parsing, deduplication, conflict scanning, and FTS5 indexing run locally.
+- **Automatic PII & Secret Scrubbing**: Redacts OpenAI, Anthropic, GitHub PAT, AWS, Google, Stripe, Slack keys, JWTs, Postgres/MySQL/Mongo/Redis connection URIs, `.env` passwords, RSA/OpenSSH private keys, and US Social Security Numbers (SSNs) before copy/export.
+- **Red-Team SSRF Protection**: Blocks `localhost`, `.local`, `.internal`, cloud metadata (`169.254.169.254`), IPv6 `::1`, and obfuscated IPv4 notations (octal `0177.0.0.1`, decimal `2130706433`, hex `0x7f000001`, shortened `127.1`) across every redirect hop.
+
+## Interfaces for Humans and AI Agents
+1. **Double-Click Desktop App**: Native macOS `.dmg` and Windows `.exe` (auto-starts local engine & opens browser — zero CLI required).
+2. **Web Studio**: Simple Mode (`Overview` Ready-to-Use Briefing + 1-click Copy Markdown/XML + Global `⌘V/Ctrl+V` Smart Paste + Inline Original PDF Page Viewer) and Pro Mode (`Pipeline DAG`, `Compression Lab`, `Versions & Diff`, `Test Suite`).
+3. **9-Tool Read-Only MCP Server** (`contextforge mcp`): `list_projects`, `list_sources`, `search_context`, `get_context_chunk`, `get_source_metadata`, `get_source_location`, `build_context_pack`, `compare_context_versions`, `get_extraction_report`.
+4. **AI-Native REST API**: One-shot `POST /api/ai/context-query` with fuzzy model aliases (`claude`, `gpt4`, `gemini`, `ollama`), self-healing structured error hints, and bounded pagination.
+5. **CLI & Live Folder Watcher**: `contextforge init / add / compare / quality / dedup / budget / conflicts / snapshot / diff / watch / build / serve / mcp`.
+
+## Standalone Free Tools
+- `/pdf-to-markdown` — PDF to Markdown with page provenance & table checks
+- `/pdf-to-text` — Clean UTF-8 text extraction from PDFs
+- `/url-to-markdown` — SSRF-safe webpage to Markdown extractor
+- `/website-to-markdown` — Multi-page docs extraction & deduplication
+- `/youtube-transcript-generator` — Timestamped VTT/SRT to Markdown
+- `/llm-token-counter` — Model-aware token budget calculator (Claude 5.5, GPT-6.2, Gemini 4, Ollama)
+- `/json-formatter` — JSON validator, formatter, minifier & token inspector
+- `/text-chunker` — Token-bounded structural Markdown chunker with JSONL export
+- `/docx-to-markdown` — Word to Markdown preserving headings & tables
+- `/markdown-to-pdf` — Clean editorial print-to-PDF layout
+
+## Frequently Asked Questions
+- **Does ContextForge send my files to OpenAI, Anthropic, or any third-party cloud?** No. Parsing, deduplication, conflict checks, secret scrubbing, and SQLite FTS5 search run 100% locally on your computer.
+- **How is ContextForge different from uploading files directly to ChatGPT or NotebookLM?** Direct uploads lock your files inside a single chat session without cross-doc conflict checks, secret/SSN redaction, or portable citations. ContextForge prepares a model-agnostic, verified Context Pack you can reuse across ChatGPT, Claude, Gemini, Cursor, Ollama, and MCP.
+- **Are token counts exact?** OpenAI models use exact BPE when `tiktoken` is installed; other model families display calibrated multilingual estimates explicitly labeled as estimated — never misrepresented as exact.
+- **Can non-technical users run it without a terminal?** Yes. Download `ContextForge-macOS.dmg` or `ContextForge-Windows.exe` from GitHub Releases and double-click, or try the interactive Browser Demo online.

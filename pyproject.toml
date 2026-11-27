@@ -1,0 +1,76 @@
+[build-system]
+requires = ["setuptools>=68.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "ai-context-workbench"
+version = "3.7.0"
+description = "Local-first AI Context Preparation Studio — turn files, websites, videos, and codebases into clean, traceable, token-budgeted Context Packs."
+readme = "README.md"
+license = {text = "Apache-2.0"}
+requires-python = ">=3.10"
+authors = [
+    {name = "ContextForge Contributors"}
+]
+keywords = [
+    "ai",
+    "llm",
+    "context-engineering",
+    "markdown",
+    "pdf-to-markdown",
+    "mcp",
+    "rag",
+    "local-first",
+    "token-budget",
+    "provenance",
+]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: Apache Software License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Software Development :: Libraries",
+    "Topic :: Text Processing :: Markup :: Markdown",
+]
+dependencies = [
+    "fastapi>=0.104.0",
+    "uvicorn>=0.24.0",
+    "pydantic>=2.0.0",
+    "httpx>=0.25.0",
+    "pypdf>=3.17.0",
+    "python-docx>=1.0.0",
+    "openpyxl>=3.7.0",
+    "python-pptx>=0.6.21",
+    "beautifulsoup4>=4.12.0",
+    "lxml>=4.9.0",
+    "markdown>=3.7.0",
+    "PyYAML>=6.0.0",
+    "Pillow>=10.0.0",
+    "reportlab>=4.0.0",
+]
+
+[project.optional-dependencies]
+markitdown = ["markitdown>=0.0.1"]
+docling = ["docling>=2.0.0"]
+web = ["crawl4ai>=0.3.0"]
+dev = ["pytest>=7.4.0", "pytest-cov>=4.1.0"]
+
+[project.scripts]
+contextforge = "contextforge.cli:main"
+acw = "contextforge.cli:main"
+contextforge-mcp = "contextforge.mcp_server:main"
+
+[project.urls]
+Homepage = "https://github.com/waterdolphinkiller/ai-context-workbench"
+Repository = "https://github.com/waterdolphinkiller/ai-context-workbench"
+Issues = "https://github.com/waterdolphinkiller/ai-context-workbench/issues"
+
+[tool.setuptools.packages.find]
+include = ["contextforge*", "apps*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+python_files = ["test_*.py"]

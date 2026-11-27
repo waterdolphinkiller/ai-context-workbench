@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en-US">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>YouTube Transcript to Markdown — Timestamped AI Notes | ContextForge</title>
+  <meta name="description" content="Convert WebVTT, SRT, or YouTube transcript tracks into timestamp-indexed Markdown chunks ready for AI research packs." />
+  <link rel="canonical" href="https://waterdolphinkiller.github.io/ai-context-workbench/youtube-transcript-generator" />
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="en_US" />
+  <meta property="og:title" content="Youtube Transcript Generator | ContextForge" />
+  <meta property="og:url" content="https://waterdolphinkiller.github.io/ai-context-workbench/youtube-transcript-generator" />
+  <meta property="og:image" content="https://waterdolphinkiller.github.io/ai-context-workbench/og-preview.svg" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="stylesheet" href="/styles.css" />
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "YouTube Transcript to Markdown \u2014 Timestamped AI Notes", "applicationCategory": "DeveloperApplication", "operatingSystem": "Web, macOS, Linux, Windows", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "description": "Convert WebVTT, SRT, or YouTube transcript tracks into timestamp-indexed Markdown chunks ready for AI research packs."}</script>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="/"><span class="brand-mark">CF</span><span>ContextForge</span><span class="brand-tag">Local-First</span></a>
+    <div class="topbar-controls">
+      <a class="btn btn-sm btn-primary" href="/">Open Full Workbench</a>
+    </div>
+  </header>
+  <main class="home-shell">
+    <div class="hero-eyebrow">STANDALONE LOCAL TOOL · AI CONTEXT WORKBENCH</div>
+    <h1 class="hero-title" style="font-size:32px;">YouTube Transcript to Markdown — With Exact Timestamps</h1>
+    <p class="hero-sub">Convert WebVTT, SRT, or YouTube transcript tracks into timestamp-indexed Markdown chunks ready for AI research packs.</p>
+    <script src="/tools/tool-engine.js"></script>
+    
+        <div class="card">
+          <h4>Paste WebVTT / SRT / Timestamped Transcript</h4>
+          <textarea id="toolInput" class="textarea">WEBVTT
+
+00:00:02.000 --> 00:00:06.500
+Welcome to our 2026 architecture walkthrough.
+
+00:00:06.500 --> 00:00:12.000
+Local-first context packs keep provenance intact across every chunk.</textarea>
+          <div style="display:flex;gap:8px;margin:10px 0;">
+            <button class="btn btn-primary" id="btnRunTool">Format Timestamped Markdown</button>
+            <button class="btn btn-sm" id="btnDownloadOut">Download .md</button>
+          </div>
+          <textarea id="toolOutput" class="textarea">- **[00:00:02.000]** Welcome to our 2026 architecture walkthrough.
+- **[00:00:06.500]** Local-first context packs keep provenance intact across every chunk.</textarea>
+        </div>
+        <script>
+          document.getElementById('btnRunTool').onclick = () => {
+            document.getElementById('toolOutput').value = ContextForgeTool.parseVttSrt(document.getElementById('toolInput').value);
+          };
+          document.getElementById('btnDownloadOut').onclick = () => ContextForgeTool.downloadText('transcript.md', document.getElementById('toolOutput').value);
+        </script>
+    <section class="sample-grid" style="margin-top:24px;">
+      <div class="card"><h4>AI Workflow Use Case</h4><p style="margin:0;color:var(--ink-secondary);">Turning conference talks, product demos, and interviews into citable, timestamped AI context.</p></div>
+      <div class="card"><h4>Privacy &amp; Local-First Guarantee</h4><p style="margin:0;color:var(--ink-secondary);">Files stay on your machine. Remote AI calls are off by default, and exports automatically redact detected API keys.</p></div>
+    </section>
+    <section style="margin-top:24px;">
+      <h3 style="font-size:16px;">Frequently Asked Questions</h3>
+      <div class="card"><h4>Does it preserve exact video timestamps?</h4><p style="margin:0;color:var(--ink-secondary);">Yes. Every transcript block stores `timestamp_start` and `timestamp_end` in its Provenance record.</p></div>
+<div class="card"><h4>How are auto-captions distinguished from manual captions?</h4><p style="margin:0;color:var(--ink-secondary);">Metadata records `is_auto_caption` and `asr_engine` so downstream users know transcript reliability.</p></div>
+    </section>
+    <section class="tools-strip">
+      <h3>Related ContextForge Tools</h3>
+      <div class="tools-links"><a class="tool-chip" href="/pdf-to-markdown">Pdf To Markdown</a>
+<a class="tool-chip" href="/pdf-to-text">Pdf To Text</a>
+<a class="tool-chip" href="/url-to-markdown">Url To Markdown</a>
+<a class="tool-chip" href="/website-to-markdown">Website To Markdown</a>
+<a class="tool-chip" href="/youtube-transcript-generator">Youtube Transcript Generator</a>
+<a class="tool-chip" href="/llm-token-counter">Llm Token Counter</a>
+<a class="tool-chip" href="/json-formatter">Json Formatter</a>
+<a class="tool-chip" href="/text-chunker">Text Chunker</a>
+<a class="tool-chip" href="/docx-to-markdown">Docx To Markdown</a>
+<a class="tool-chip" href="/markdown-to-pdf">Markdown To Pdf</a></div>
+    </section>
+  </main>
+</body>
+</html>

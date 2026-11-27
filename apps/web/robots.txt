@@ -1,0 +1,28 @@
+User-agent: *
+Allow: /
+
+# Explicitly welcome major search & AI retrieval crawlers (GEO)
+User-agent: Googlebot
+Allow: /
+
+User-agent: Bingbot
+Allow: /
+
+User-agent: GPTBot
+Allow: /
+
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: Applebot
+Allow: /
+
+Sitemap: https://waterdolphinkiller.github.io/ai-context-workbench/sitemap.xml
+# AI Context Manifest: https://waterdolphinkiller.github.io/ai-context-workbench/llms.txt
+# Full AI Reference:   https://waterdolphinkiller.github.io/ai-context-workbench/llms-full.txt

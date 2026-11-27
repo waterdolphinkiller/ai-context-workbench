@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en-US">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Markdown to Printable Clean View & PDF Export | ContextForge</title>
+  <meta name="description" content="Preview Markdown in a crisp editorial typography layout and print or save directly as PDF locally with zero watermarks." />
+  <link rel="canonical" href="https://waterdolphinkiller.github.io/ai-context-workbench/markdown-to-pdf" />
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="en_US" />
+  <meta property="og:title" content="Markdown To Pdf | ContextForge" />
+  <meta property="og:url" content="https://waterdolphinkiller.github.io/ai-context-workbench/markdown-to-pdf" />
+  <meta property="og:image" content="https://waterdolphinkiller.github.io/ai-context-workbench/og-preview.svg" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="stylesheet" href="/styles.css" />
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Markdown to Printable Clean View & PDF Export", "applicationCategory": "DeveloperApplication", "operatingSystem": "Web, macOS, Linux, Windows", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "description": "Preview Markdown in a crisp editorial typography layout and print or save directly as PDF locally with zero watermarks."}</script>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="/"><span class="brand-mark">CF</span><span>ContextForge</span><span class="brand-tag">Local-First</span></a>
+    <div class="topbar-controls">
+      <a class="btn btn-sm btn-primary" href="/">Open Full Workbench</a>
+    </div>
+  </header>
+  <main class="home-shell">
+    <div class="hero-eyebrow">STANDALONE LOCAL TOOL · AI CONTEXT WORKBENCH</div>
+    <h1 class="hero-title" style="font-size:32px;">Markdown to PDF — Clean Editorial Print Layout</h1>
+    <p class="hero-sub">Preview Markdown in a crisp editorial typography layout and print or save directly as PDF locally with zero watermarks.</p>
+    <script src="/tools/tool-engine.js"></script>
+    
+        <div class="card">
+          <h4>Markdown Editorial Preview &amp; Print to PDF</h4>
+          <textarea id="toolInput" class="textarea"># Context Pack Executive Brief
+
+Prepared locally with **ContextForge**.
+
+- 100% local-first privacy
+- Full source provenance on every chunk
+- Model-aware token budgets</textarea>
+          <div style="display:flex;gap:8px;margin:10px 0;">
+            <button class="btn btn-primary" id="btnRenderMd">Update Preview</button>
+            <button class="btn btn-ink" onclick="window.print()">Print / Save as PDF</button>
+          </div>
+          <article id="mdPreview" class="card" style="background:#fff;padding:24px;font-family:var(--serif);"></article>
+        </div>
+        <script>
+          function renderSimpleMd() {
+            const raw = document.getElementById('toolInput').value
+              .replace(/&/g, '&amp;').replace(/</g, '&lt;')
+              .replace(/^### (.*)$/gm, '<h3>$1</h3>')
+              .replace(/^## (.*)$/gm, '<h2>$1</h2>')
+              .replace(/^# (.*)$/gm, '<h1>$1</h1>')
+              .replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>')
+              .replace(/^- (.*)$/gm, '<li>$1</li>')
+              .replace(/\n\n/g, '<br/><br/>');
+            document.getElementById('mdPreview').innerHTML = raw;
+          }
+          document.getElementById('btnRenderMd').onclick = renderSimpleMd;
+          renderSimpleMd();
+        </script>
+    <section class="sample-grid" style="margin-top:24px;">
+      <div class="card"><h4>AI Workflow Use Case</h4><p style="margin:0;color:var(--ink-secondary);">Turning AI-generated summaries, Context Pack READMEs, and technical notes into clean printable handouts.</p></div>
+      <div class="card"><h4>Privacy &amp; Local-First Guarantee</h4><p style="margin:0;color:var(--ink-secondary);">Files stay on your machine. Remote AI calls are off by default, and exports automatically redact detected API keys.</p></div>
+    </section>
+    <section style="margin-top:24px;">
+      <h3 style="font-size:16px;">Frequently Asked Questions</h3>
+      <div class="card"><h4>Are any watermarks added?</h4><p style="margin:0;color:var(--ink-secondary);">Never. Output is clean, open-source editorial HTML/PDF.</p></div>
+<div class="card"><h4>Does it require an account?</h4><p style="margin:0;color:var(--ink-secondary);">No login, no cloud upload, 100% local.</p></div>
+    </section>
+    <section class="tools-strip">
+      <h3>Related ContextForge Tools</h3>
+      <div class="tools-links"><a class="tool-chip" href="/pdf-to-markdown">Pdf To Markdown</a>
+<a class="tool-chip" href="/pdf-to-text">Pdf To Text</a>
+<a class="tool-chip" href="/url-to-markdown">Url To Markdown</a>
+<a class="tool-chip" href="/website-to-markdown">Website To Markdown</a>
+<a class="tool-chip" href="/youtube-transcript-generator">Youtube Transcript Generator</a>
+<a class="tool-chip" href="/llm-token-counter">Llm Token Counter</a>
+<a class="tool-chip" href="/json-formatter">Json Formatter</a>
+<a class="tool-chip" href="/text-chunker">Text Chunker</a>
+<a class="tool-chip" href="/docx-to-markdown">Docx To Markdown</a>
+<a class="tool-chip" href="/markdown-to-pdf">Markdown To Pdf</a></div>
+    </section>
+  </main>
+</body>
+</html>

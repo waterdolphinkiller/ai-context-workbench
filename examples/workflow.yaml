@@ -1,0 +1,16 @@
+# Example ContextForge Declarative Workflow (workflow.yaml)
+# Run via CLI: contextforge run-workflow <project_id> examples/workflow.yaml
+name: research-pack-optimized
+profile_id: claude-sonnet-4
+stages:
+  - stage: deduplicate
+    params:
+      threshold: 0.82
+      policy: keep_latest
+      remove_boilerplate: true
+  - stage: structural_chunk
+    params:
+      max_chunk_tokens: 800
+  - stage: detect_conflicts
+  - stage: budget_fit
+  - stage: redact_secrets

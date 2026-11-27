@@ -1,0 +1,32 @@
+# AI Context Workbench (ContextForge)
+
+> Local-first AI Context Preparation Studio: turn PDFs, DOCX, XLSX, PPTX, websites, YouTube transcripts, CSV/JSON, and codebases into clean, traceable, token-budgeted Context Packs for ChatGPT, Claude, Gemini, Cursor, Local LLMs, and MCP.
+
+## Core Capabilities
+- Universal Context Inbox (PDF, DOCX, XLSX, PPTX, CSV, JSON, Markdown, HTML, URLs, YouTube VTT/SRT, Code Repos, Images)
+- Multi-Parser Intelligence Router (Microsoft MarkItDown + Docling/Layout-Aware PDF + Native Structural Parsers + side-by-side comparison)
+- 10-Point Extraction Quality Scorecard (page coverage, empty pages, heading preservation, table column integrity, OCR status, garbled ratio, provenance coverage)
+- Evidence Link Provenance (exact file, page, slide, sheet, row range, timestamp, line range, heading path)
+- Context Deduplication Engine (Exact, Near Jaccard-Shingle, Boilerplate, Cross-source Overlap)
+- Model-Aware Token Budget (Claude Sonnet 5.5, GPT-6.2, Gemini 4 Neon, Ollama/Llama 3 8K/32K, Custom; transparent exact vs estimated disclosure)
+- Non-Destructive Context Compression Lab (7 strategies while always preserving the Full Source Pack)
+- Contradiction & Version Detector (cross-source pricing, numeric KPI, and parameter divergence)
+- Context Versioning & Snapshot Diffs (SQLite + FTS5 local storage)
+- Context Test Suite (citation validity, keyword grounding, abstention testing)
+- Universal Context Pack Export (ZIP bundle, Single Markdown, Markdown Folder, JSONL, CSV, automatic secret redaction)
+- Standards-Compliant Read-Only MCP Server (9 JSON-RPC 2.0 stdio tools) & CLI (`contextforge` / `acw`)
+
+## Standalone Tools
+- /pdf-to-markdown
+- /pdf-to-text
+- /url-to-markdown
+- /website-to-markdown
+- /youtube-transcript-generator
+- /llm-token-counter
+- /json-formatter
+- /text-chunker
+- /docx-to-markdown
+- /markdown-to-pdf
+
+## Repository
+https://github.com/waterdolphinkiller/ai-context-workbench

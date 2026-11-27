@@ -1,0 +1,14 @@
+services:
+  contextforge:
+    build: .
+    container_name: ai-context-workbench
+    ports:
+      - "8765:8765"
+    environment:
+      - CONTEXTFORGE_DB=/data/workbench.db
+    volumes:
+      - contextforge_data:/data
+    restart: unless-stopped
+
+volumes:
+  contextforge_data:
