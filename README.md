@@ -40,6 +40,8 @@
 
 > **Tip for GitHub Web Viewing:** GitHub renders the animated GIF above automatically on every device. To embed an inline clickable MP4 player directly in the GitHub UI, drag and drop `docs/contextforge-v3.7.0-showcase.mp4` into the GitHub README editor once — GitHub will automatically generate an inline `<video>` CDN URL.
 
+[![ai-context-workbench MCP server – quality and maintenance score on Glama](https://glama.ai/mcp/servers/waterdolphinkiller/ai-context-workbench/badges/card.svg)](https://glama.ai/mcp/servers/waterdolphinkiller/ai-context-workbench)
+
 ---
 
 ## Why We Built ContextForge: The Tuesday Afternoon Problem
