@@ -99,7 +99,13 @@ def create_app(db_path: Optional[Path | str] = None) -> FastAPI:
         description="Local-first AI Context Preparation Studio REST API",
     )
     app.state.service = service
-    uploads_dir = (Path(resolved_db).parent / "uploads") if str(resolved_db) != ":memory:" else (Path(tempfile.gettempdir()) / "contextforge_uploads")
+
+    @app.on_event("shutdown")
+    def _close_service() -> None:
+        # Stops background jobs and closes the SQLite connection so the database file is released.
+        service.close()
+
+    uploads_dir =(Path(resolved_db).parent / "uploads") if str(resolved_db) != ":memory:" else (Path(tempfile.gettempdir()) / "contextforge_uploads")
     uploads_dir.mkdir(parents=True, exist_ok=True)
 
     app.add_middleware(
