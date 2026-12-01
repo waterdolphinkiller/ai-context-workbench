@@ -105,6 +105,22 @@ def build_parser() -> argparse.ArgumentParser:
     sp.add_argument("--limit", type=int, default=10)
 
     # build
+    sp = sub.add_parser(
+        "pack",
+        help="One command: pack files, folders and URLs for Claude (XML or Project), NotebookLM or Markdown",
+    )
+    sp.add_argument("inputs", nargs="+", help="Files, folders (packed file by file) and http(s) URLs")
+    sp.add_argument("--for", dest="target", default="claude-xml", choices=["claude-xml", "claude-project", "notebooklm", "markdown"])
+    sp.add_argument("--out", required=True, help="Output file (claude-xml, markdown; '-' = stdout) or folder / .zip (claude-project, notebooklm)")
+    sp.add_argument("--profile", default="claude-sonnet-5.5", help="Model profile used for token counts")
+    sp.add_argument("--include", action="append", default=[], help="Only pack files matching this glob (repeatable)")
+    sp.add_argument("--exclude", action="append", default=[], help="Skip files matching this glob (repeatable; .gitignore is read too)")
+    sp.add_argument("--max-file-bytes", type=int, default=2_000_000, help="Skip files larger than this")
+    sp.add_argument("--max-sources", type=int, default=50, help="NotebookLM: maximum number of source files")
+    sp.add_argument("--max-words", type=int, default=500_000, help="NotebookLM: maximum words per source file")
+    sp.add_argument("--mode", default="auto", choices=["auto", "fast", "markitdown", "docling", "native-structural"])
+    sp.add_argument("--no-redact", action="store_true", help="Disable secret redaction")
+
     sp = sub.add_parser("build", help="Export a Context Pack (zip, folder, md, jsonl, csv)")
     sp.add_argument("project_id", help="Project ID")
     sp.add_argument("--out", required=True, help="Output file or directory path")
@@ -140,6 +156,44 @@ def build_parser() -> argparse.ArgumentParser:
     return p
 
 
+def _run_pack(args: argparse.Namespace) -> int:
+    from contextforge.ai_targets import pack_inputs, render
+    from contextforge.exporter import export_context_pack_folder, export_context_pack_zip
+
+    try:
+        result = pack_inputs(
+            args.inputs,
+            target=args.target,
+            profile_id=args.profile,
+            include=args.include,
+            exclude=args.exclude,
+            sanitize_secrets=not args.no_redact,
+            mode=args.mode,
+            max_file_bytes=args.max_file_bytes,
+        )
+        extra = {"max_sources": args.max_sources, "max_words": args.max_words} if args.target == "notebooklm" else {}
+        output = render(result, name=Path(args.inputs[0]).name or "Context", **extra)
+    except (FileNotFoundError, ValueError) as exc:
+        print(f"contextforge pack: {exc}", file=sys.stderr)
+        return 2
+
+    summary = result.summary()
+    if isinstance(output, str):
+        if args.out == "-":
+            sys.stdout.write(output)
+            print(json.dumps(summary, indent=2, ensure_ascii=False), file=sys.stderr)
+            return 0
+        Path(args.out).parent.mkdir(parents=True, exist_ok=True)
+        Path(args.out).write_text(output, encoding="utf-8")
+    elif args.out.lower().endswith(".zip"):
+        export_context_pack_zip(output, Path(args.out))
+    else:
+        export_context_pack_folder(output, Path(args.out))
+    summary["out"] = str(Path(args.out).resolve())
+    _print_json(summary)
+    return 0
+
+
 def main(argv: Optional[List[str]] = None) -> int:
     parser = build_parser()
     args = parser.parse_args(argv)
@@ -159,6 +213,9 @@ def main(argv: Optional[List[str]] = None) -> int:
 
         run_stdio_server(db_path=db_path, allowed_projects=args.project)
         return 0
+
+    if args.command == "pack":
+        return _run_pack(args)
 
     svc = WorkbenchService(db_path=db_path)
     try:

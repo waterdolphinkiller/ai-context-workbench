@@ -102,6 +102,30 @@ Every number below is measured locally on standard CPU hardware using our automa
 
 ---
 
+## One Command: Pack Anything for Claude or NotebookLM
+
+```bash
+contextforge pack ./my-repo docs/spec.pdf https://example.com/guide --for claude-xml --out context.xml
+```
+
+`pack` takes files, folders and URLs, extracts the text, redacts secrets, and writes it in the shape the target tool works best with. Folders are packed **file by file**: `.git`, `node_modules`, build output, lockfiles, binaries, files over 2 MB and anything in `.gitignore` are skipped (add `--include` / `--exclude` globs to adjust).
+
+| `--for` | Output | Use it for |
+|---|---|---|
+| `claude-xml` | one file, `<documents><document index="n"><source>…</source><document_content>…` | Pasting or attaching to Claude. This is the multi-document layout Anthropic recommends for long context. |
+| `claude-project` | folder or `.zip`: `knowledge/NN-*.md`, `INDEX.md`, `project-instructions.md` | Uploading to a Claude Project, with ready-made custom instructions that make Claude cite sources by number. |
+| `notebooklm` | folder or `.zip` of Markdown sources | NotebookLM. Keeps within its limits (default 50 sources, 500,000 words each; change with `--max-sources` / `--max-words`) by merging small files and splitting huge ones, and every part keeps a `# Source:` header so citations still point at the original file. |
+| `markdown` | one Markdown file | Any other chat tool. |
+
+Every run prints a token report for the chosen model profile (`--profile`, default `claude-sonnet-5.5`): total tokens, share of the context window, redactions, skipped files, and the largest sources, so you can see at a glance what to trim.
+
+```json
+{ "sources": 6, "total_tokens": 7173, "percent_of_window": 0.72, "redactions": 0,
+  "largest_sources": [{ "source": "README.md", "tokens": 3924 }, …] }
+```
+
+Token counts are exact for OpenAI models when `tiktoken` is installed and calibrated estimates otherwise (CJK text is counted separately); the report says which.
+
 ## Quick Start (Pick Your Workflow)
 
 ### Option 1: Zero-Terminal Desktop App (macOS & Windows)
