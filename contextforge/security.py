@@ -45,6 +45,7 @@ SECRET_PATTERNS: List[Tuple[str, re.Pattern[str]]] = [
     ("openai_key", re.compile(r"\bsk-[A-Za-z0-9_-]{20,}\b")),
     ("anthropic_key", re.compile(r"\bsk-ant-[A-Za-z0-9_-]{20,}\b")),
     ("github_pat", re.compile(r"\b(?:ghp|gho|ghu|ghs|ghr)_[A-Za-z0-9]{20,}\b")),
+    ("github_fine_grained_pat", re.compile(r"\bgithub_pat_[A-Za-z0-9_]{22,}\b")),
     ("aws_access_key", re.compile(r"\bAKIA[0-9A-Z]{16}\b")),
     ("google_api_key", re.compile(r"\bAIza[0-9A-Za-z_-]{35}\b")),
     ("stripe_live_key", re.compile(r"\bsk_live_[0-9a-zA-Z]{20,}\b")),
@@ -55,7 +56,34 @@ SECRET_PATTERNS: List[Tuple[str, re.Pattern[str]]] = [
     ("private_key_block", re.compile(r"-----BEGIN (?:RSA |EC |OPENSSH )?PRIVATE KEY-----[\s\S]*?-----END (?:RSA |EC |OPENSSH )?PRIVATE KEY-----")),
     ("us_ssn", re.compile(r"\b(?!000|666|9\d{2})\d{3}-(?!00)\d{2}-(?!0000)\d{4}\b")),
     ("bearer_token", re.compile(r"(?i)(Bearer\s+)[A-Za-z0-9\-._~+/]{24,}={0,2}")),
+    # 13-19 digits starting with a card-network prefix (3/4/5/6), optionally grouped by spaces or dashes.
+    # Matches are only redacted when they also pass the Luhn checksum, see _redact_payment_cards.
+    ("payment_card", re.compile(r"(?<![\d-])[3-6]\d{3}(?:[ -]?\d){9,15}(?![\d-])")),
 ]
+
+
+def _luhn_valid(digits: str) -> bool:
+    total = 0
+    for i, ch in enumerate(reversed(digits)):
+        d = int(ch)
+        if i % 2 == 1:
+            d = d * 2 - 9 if d > 4 else d * 2
+        total += d
+    return total % 10 == 0
+
+
+def _redact_payment_cards(text: str, pattern: re.Pattern[str]) -> Tuple[str, int]:
+    count = 0
+
+    def _sub(m: re.Match[str]) -> str:
+        nonlocal count
+        digits = re.sub(r"\D", "", m.group(0))
+        if 13 <= len(digits) <= 19 and _luhn_valid(digits):
+            count += 1
+            return "[REDACTED_PAYMENT_CARD]"
+        return m.group(0)
+
+    return pattern.sub(_sub, text), count
 
 
 def _is_private_or_reserved_ip(ip_str: str) -> bool:
@@ -209,6 +237,8 @@ def redact_secrets(text: str) -> Tuple[str, int]:
             redacted, n = pattern.subn(r"\1[REDACTED_DB_PASSWORD]\3", redacted)
         elif label == "env_secret":
             redacted, n = pattern.subn(r"\1[REDACTED_ENV_SECRET]\3", redacted)
+        elif label == "payment_card":
+            redacted, n = _redact_payment_cards(redacted, pattern)
         else:
             redacted, n = pattern.subn(f"[REDACTED_{label.upper()}]", redacted)
         count += n
