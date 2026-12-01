@@ -38,7 +38,9 @@ class TestV2Engine(unittest.TestCase):
         self.assertEqual(len(kept), 1)
         self.assertEqual(rep.removed_block_count, 1)
 
-        # Verify 3,000 unique blocks finishes well under 400ms (was 3,924ms in v1.0!)
+        # 3,000 unique blocks took 3,924ms with the O(N^2) v1.0 dedup; LSH runs in a few hundred ms.
+        # The 2,000ms ceiling still catches a return to quadratic scaling without failing on slow
+        # or busy CI runners (500ms failed at 622-1020ms on ordinary machines).
         blocks = [
             ContentBlock(
                 type=BlockType.PARAGRAPH,
@@ -52,7 +54,7 @@ class TestV2Engine(unittest.TestCase):
         _, rep_big, _ = deduplicate_sources([big])
         dt_ms = (time.perf_counter() - t0) * 1000.0
         self.assertEqual(rep_big.total_blocks_scanned, 3000)
-        self.assertLess(dt_ms, 500.0, f"Expected O(N) LSH dedup < 500ms, got {dt_ms:.1f}ms")
+        self.assertLess(dt_ms, 2000.0, f"Expected O(N) LSH dedup < 2000ms, got {dt_ms:.1f}ms")
 
     def test_streaming_csv_and_gitignore_repo(self) -> None:
         with tempfile.TemporaryDirectory() as td:
