@@ -36,6 +36,8 @@ class TestV32HumanUx(unittest.TestCase):
             self.assertEqual(raw_resp.status_code, 200)
             self.assertEqual(raw_resp.headers["content-type"], "application/pdf")
             self.assertTrue(raw_resp.content.startswith(b"%PDF"))
+            # close the app's service (jobs + SQLite) so the temp dir can be removed (Windows)
+            app.state.service.close()
 
     def test_frontend_has_simple_pro_toggle_global_paste_overview_and_pdf_viewer(self) -> None:
         root = Path(__file__).resolve().parent.parent

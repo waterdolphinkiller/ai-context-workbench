@@ -21,7 +21,9 @@ class TestDesktopLauncher(unittest.TestCase):
 
     def test_desktop_launcher_boots_and_serves_ui_and_health(self) -> None:
         port = find_available_port(preferred=18865)
-        with tempfile.TemporaryDirectory() as td:
+        # The launcher runs in a separate process; on Windows its database file can stay locked
+        # for a moment after the process exits, so a failed temp-dir cleanup must not fail the test.
+        with tempfile.TemporaryDirectory(ignore_cleanup_errors=True) as td:
             db = Path(td) / "desktop_test.db"
             proc = subprocess.Popen(
                 [sys.executable, "-m", "apps.desktop.launcher", "--port", str(port), "--no-browser", "--db", str(db)],
