@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import re
 from typing import Dict, List, Optional
 
 from contextforge.models import (
@@ -14,53 +15,60 @@ from contextforge.models import (
 )
 from contextforge.tokenizer import estimate_tokens
 
-import re
-
 
 def _split_oversized_text(text: str, max_tokens: int, profile_id: str, overlap_tokens: int = 40) -> List[str]:
-    """Recursively split an oversized single block on lines -> sentences -> words while preserving overlap."""
-    if estimate_tokens(text, profile_id=profile_id) <= max_tokens:
+    """Split at natural boundaries when possible, retaining the exact source substrings."""
+    def count(value: str) -> int:
+        return estimate_tokens(value, profile_id=profile_id)
+
+    if count(text) <= max_tokens:
         return [text]
-    # Try splitting by lines first (ideal for code blocks), then sentences (EN + ZH)
-    units = [u for u in text.splitlines() if u.strip()]
-    joiner = "\n"
-    if len(units) <= 1 or max(estimate_tokens(u, profile_id=profile_id) for u in units) > max_tokens:
-        units = [u.strip() for u in re.split(r"(?<=[.!?。！？])\s+", text.strip()) if u.strip()]
-        joiner = " "
-    if len(units) <= 1 or max(estimate_tokens(u, profile_id=profile_id) for u in units) > max_tokens:
-        # Fallback to word/char slices
-        words = text.split()
-        if len(words) > 1:
-            units = words
-            joiner = " "
-        else:
-            step = max(200, int(max_tokens * 2.5))
-            return [text[i : i + step] for i in range(0, len(text), max(1, step - 80))]
 
     parts: List[str] = []
-    cur: List[str] = []
-    cur_tok = 0
-    for u in units:
-        ut = estimate_tokens(u, profile_id=profile_id)
-        if cur and cur_tok + ut > max_tokens:
-            parts.append(joiner.join(cur))
-            # Retain tail overlap
-            overlap: List[str] = []
-            ov_tok = 0
-            for prev in reversed(cur):
-                pt = estimate_tokens(prev, profile_id=profile_id)
-                if ov_tok + pt > overlap_tokens:
-                    break
-                overlap.insert(0, prev)
-                ov_tok += pt
-            cur = overlap
-            cur_tok = ov_tok
-        cur.append(u)
-        cur_tok += ut
-    if cur:
-        parts.append(joiner.join(cur))
-    return parts
+    cursor = start = 0
+    while cursor < len(text):
+        # Each part must include at least one new character, even with overlap.
+        if count(text[start:cursor + 1]) > max_tokens:
+            start = cursor
+            if count(text[cursor:cursor + 1]) > max_tokens:
+                raise ValueError("Token budget cannot fit a single character")
 
+        # Probe locally so a long unbroken string never requires scanning its entire tail.
+        end = cursor + 1
+        high = min(len(text), cursor + max_tokens)
+        while high < len(text) and count(text[start:high]) <= max_tokens:
+            end = high
+            high = min(len(text), cursor + 2 * (high - cursor))
+        while end < high:
+            mid = (end + high + 1) // 2
+            if count(text[start:mid]) <= max_tokens:
+                end = mid
+            else:
+                high = mid - 1
+
+        if end < len(text):
+            # Keep line, sentence and word boundaries without discarding whitespace.
+            lower = cursor + (end - cursor) // 2
+            for pattern in (r"\n", r"[.!?。！？]", r"\s"):
+                boundary = max((m.end() for m in re.finditer(pattern, text[lower:end])), default=0)
+                if boundary and count(text[start:lower + boundary]) <= max_tokens:
+                    end = lower + boundary
+                    break
+
+        parts.append(text[start:end])
+        cursor = end
+        if cursor == len(text):
+            break
+        # Reserve most of a small budget for new text, never just the prior tail.
+        limit = min(overlap_tokens, max_tokens // 4)
+        high = cursor
+        while start < high:
+            mid = (start + high) // 2
+            if count(text[mid:cursor]) <= limit:
+                high = mid
+            else:
+                start = mid + 1
+    return parts
 
 
 def build_structural_chunks(
@@ -88,25 +96,14 @@ def build_structural_chunks(
 
         cur_blocks: List[ContentBlock] = []
         cur_tokens = 0
+        cur_text = ""
         cur_heading_path: List[str] = []
 
-        def flush_chunk() -> None:
-            nonlocal cur_blocks, cur_tokens, global_idx
+        def flush_chunk(part: Optional[int] = None) -> None:
+            nonlocal cur_blocks, cur_tokens, cur_text, global_idx
             if not cur_blocks:
                 return
-            lines: List[str] = []
-            for b in cur_blocks:
-                if b.type == BlockType.HEADING:
-                    lvl = min(6, max(1, b.level or 2))
-                    lines.append(f"{'#' * lvl} {b.text}")
-                else:
-                    lines.append(b.text)
-            text = "\n\n".join(lines).strip()
-            if not text:
-                cur_blocks = []
-                cur_tokens = 0
-                return
-
+            text = cur_text
             first_prov = cur_blocks[0].provenance
             last_prov = cur_blocks[-1].provenance
             prov = Provenance(
@@ -133,7 +130,6 @@ def build_structural_chunks(
                     if sid not in supporting_sources:
                         supporting_sources.append(sid)
 
-            tok = estimate_tokens(text, profile_id=profile_id)
             chunks.append(
                 ContextChunk(
                     chunk_id=f"chunk-{src.source_id[-6:]}-{global_idx:04d}",
@@ -143,8 +139,8 @@ def build_structural_chunks(
                     source_type=src.source_type,
                     heading_path=prov.heading_path,
                     text=text,
-                    token_count=tok,
-                    block_ids=[b.block_id for b in cur_blocks],
+                    token_count=cur_tokens,
+                    block_ids=[f"{b.block_id}-p{part}" if part else b.block_id for b in cur_blocks],
                     provenance=prov,
                     content_hash=prov.content_hash,
                     dedup_sources=supporting_sources,
@@ -153,40 +149,47 @@ def build_structural_chunks(
             global_idx += 1
             cur_blocks = []
             cur_tokens = 0
+            cur_text = ""
 
-        expanded_blocks: List[ContentBlock] = []
-        for orig_blk in blocks:
-            if estimate_tokens(orig_blk.text, profile_id=profile_id) > max_chunk_tokens and orig_blk.type != BlockType.TABLE:
-                sub_texts = _split_oversized_text(orig_blk.text, max_tokens=max_chunk_tokens, profile_id=profile_id)
-                for sub_i, stxt in enumerate(sub_texts):
-                    sub_b = orig_blk.model_copy(deep=True)
-                    sub_b.block_id = f"{orig_blk.block_id}-p{sub_i + 1}"
-                    sub_b.text = stxt
-                    expanded_blocks.append(sub_b)
-            else:
-                expanded_blocks.append(orig_blk)
-
-        for blk in expanded_blocks:
-            blk_tok = estimate_tokens(blk.text, profile_id=profile_id)
-            blk.token_estimate = blk_tok
-
-            # Flush on new top-level/major heading if we already have content
+        for blk in blocks:
+            rendered = blk.text
             if blk.type == BlockType.HEADING:
-                if cur_blocks and (cur_tokens >= max_chunk_tokens // 3 or (blk.level or 2) <= 2):
+                level = min(6, max(1, blk.level or 2))
+                rendered = f"{'#' * level} {blk.text}"
+                if cur_blocks and (cur_tokens >= max_chunk_tokens // 3 or level <= 2):
                     flush_chunk()
-                cur_heading_path = list(blk.provenance.heading_path) or [blk.text]
-                cur_blocks.append(blk)
-                cur_tokens += blk_tok
+            if not rendered.strip():
                 continue
 
-            # Keep tables and code blocks atomic where possible
-            if cur_blocks and (cur_tokens + blk_tok > max_chunk_tokens):
+            # A new explicit section starts a new citation even without a heading block.
+            path = blk.provenance.heading_path
+            if cur_blocks and path and cur_heading_path and path != cur_heading_path:
                 flush_chunk()
 
-            if blk.provenance.heading_path and not cur_heading_path:
-                cur_heading_path = list(blk.provenance.heading_path)
+            blk.token_estimate = estimate_tokens(blk.text, profile_id=profile_id)
+            candidate = f"{cur_text}\n\n{rendered}" if cur_blocks else rendered
+            candidate_tokens = estimate_tokens(candidate, profile_id=profile_id)
+            if cur_blocks and candidate_tokens > max_chunk_tokens:
+                flush_chunk()
+                candidate = rendered
+                candidate_tokens = estimate_tokens(rendered, profile_id=profile_id)
+
+            if blk.type == BlockType.HEADING:
+                cur_heading_path = list(path) or [blk.text]
+            elif path:
+                cur_heading_path = list(path)
+
+            if candidate_tokens > max_chunk_tokens and blk.type != BlockType.TABLE:
+                for part, fragment in enumerate(_split_oversized_text(rendered, max_chunk_tokens, profile_id), 1):
+                    cur_blocks = [blk]
+                    cur_text = fragment
+                    cur_tokens = estimate_tokens(fragment, profile_id=profile_id)
+                    flush_chunk(part)
+                continue
+
             cur_blocks.append(blk)
-            cur_tokens += blk_tok
+            cur_text = candidate
+            cur_tokens = candidate_tokens
 
         flush_chunk()
 

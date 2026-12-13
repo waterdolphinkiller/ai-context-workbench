@@ -11,15 +11,74 @@ from pathlib import Path
 from fastapi.testclient import TestClient
 
 from apps.server.main import create_app
+from contextforge.chunking import _split_oversized_text, build_structural_chunks
 from contextforge.dedup import deduplicate_sources
 from contextforge.jobs import JobManager
 from contextforge.models import BlockType, ContentBlock, Provenance, SourceRecord, SourceType
 from contextforge.pipeline import PipelineContext
 from contextforge.registry import default_registry
 from contextforge.service import WorkbenchService
+from contextforge.tokenizer import estimate_tokens
 
 
 class TestV2Engine(unittest.TestCase):
+    def test_cjk_chunk_budget(self) -> None:
+        numbered = "\n\n".join(f"{i:04d}中文行" for i in range(120))
+        for text, budget, profile in (
+            ("中文" * 2000, 800, "claude-sonnet-5.5"),
+            ("prefix " + "a" * 12000, 800, "llama-3-local-8k"),
+            (numbered, 48, "claude-sonnet-5.5"),
+            ("甲乙丙丁\n戊己庚辛", 2, "custom-100k"),
+        ):
+            with self.subTest(budget=budget, profile=profile):
+                block = ContentBlock(text=text, provenance=Provenance(source_id="demo", page=4))
+                src = SourceRecord(source_id="demo", project_id="p", source_type="markdown", title="test", blocks=[block])
+                chunks = build_structural_chunks(
+                    [src], max_chunk_tokens=budget, profile_id=profile, merged_citations={block.block_id: ["copy"]}
+                )
+                self.assertTrue(chunks)
+                for chunk in chunks:
+                    self.assertLessEqual(chunk.token_count, budget)
+                    self.assertGreater(chunk.token_count, 0)
+                    self.assertEqual(chunk.token_count, estimate_tokens(chunk.text, profile))
+                    self.assertEqual((chunk.provenance.source_id, chunk.provenance.page), ("demo", 4))
+                    self.assertEqual(chunk.dedup_sources, ["copy"])
+                self.assertEqual("".join(_split_oversized_text(text, budget, profile, overlap_tokens=0)), text)
+                if text == numbered:
+                    restored = chunks[0].text
+                    for chunk in chunks[1:]:
+                        overlap = max(i for i in range(len(chunk.text)) if restored.endswith(chunk.text[:i]))
+                        restored += chunk.text[overlap:]
+                    self.assertEqual(restored, text)
+
+    def test_split_chunks_use_their_own_heading_path(self) -> None:
+        blocks = [
+            ContentBlock(text="small", provenance=Provenance(source_id="demo", heading_path=["Section1"])),
+            ContentBlock(block_id="b2", text="a" * 600,
+                         provenance=Provenance(source_id="demo", heading_path=["Section2"])),
+            ContentBlock(text="Section3", type=BlockType.HEADING, provenance=Provenance(source_id="demo")),
+            ContentBlock(text="b" * 600, provenance=Provenance(source_id="demo")),
+        ]
+        src = SourceRecord(source_id="demo", project_id="p", source_type="markdown", title="test", blocks=blocks)
+        chunks = build_structural_chunks([src], max_chunk_tokens=80)
+        self.assertEqual(chunks[0].heading_path, ["Section1"])
+        parts = [chunk for chunk in chunks if chunk.block_ids[0].startswith("b2-p")]
+        self.assertGreater(len(parts), 1)
+        for chunk in parts:
+            self.assertEqual(chunk.heading_path, ["Section2"])
+            self.assertEqual(chunk.provenance.heading_path, ["Section2"])
+        self.assertEqual(chunks[-1].heading_path, ["Section3"])
+
+    def test_chunk_budget_includes_separators_and_keeps_tables_atomic(self) -> None:
+        prov = Provenance(source_id="demo")
+        blocks = [ContentBlock(text="abc", provenance=prov) for _ in range(2)]
+        blocks.append(ContentBlock(text="1234567", type=BlockType.HEADING, provenance=prov))
+        blocks.append(ContentBlock(text="表格" * 20, type=BlockType.TABLE, provenance=prov))
+        src = SourceRecord(source_id="demo", project_id="p", source_type="markdown", title="test", blocks=blocks)
+        chunks = build_structural_chunks([src], max_chunk_tokens=2)
+        self.assertTrue(all(chunk.token_count <= 2 for chunk in chunks[:-1]))
+        self.assertEqual(chunks[-1].text, blocks[-1].text)
+
     def test_simhash_lsh_near_dedup_accuracy_and_linear_scaling(self) -> None:
         # Verify near-duplicates ARE still caught accurately
         b1 = ContentBlock(
