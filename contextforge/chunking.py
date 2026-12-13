@@ -161,6 +161,11 @@ def build_structural_chunks(
             if not rendered.strip():
                 continue
 
+            # A new explicit section starts a new citation even without a heading block.
+            path = blk.provenance.heading_path
+            if cur_blocks and path and cur_heading_path and path != cur_heading_path:
+                flush_chunk()
+
             blk.token_estimate = estimate_tokens(blk.text, profile_id=profile_id)
             candidate = f"{cur_text}\n\n{rendered}" if cur_blocks else rendered
             candidate_tokens = estimate_tokens(candidate, profile_id=profile_id)
@@ -170,9 +175,9 @@ def build_structural_chunks(
                 candidate_tokens = estimate_tokens(rendered, profile_id=profile_id)
 
             if blk.type == BlockType.HEADING:
-                cur_heading_path = list(blk.provenance.heading_path) or [blk.text]
-            elif blk.provenance.heading_path and not cur_heading_path:
-                cur_heading_path = list(blk.provenance.heading_path)
+                cur_heading_path = list(path) or [blk.text]
+            elif path:
+                cur_heading_path = list(path)
 
             if candidate_tokens > max_chunk_tokens and blk.type != BlockType.TABLE:
                 for part, fragment in enumerate(_split_oversized_text(rendered, max_chunk_tokens, profile_id), 1):

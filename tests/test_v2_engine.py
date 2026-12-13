@@ -51,6 +51,24 @@ class TestV2Engine(unittest.TestCase):
                         restored += chunk.text[overlap:]
                     self.assertEqual(restored, text)
 
+    def test_split_chunks_use_their_own_heading_path(self) -> None:
+        blocks = [
+            ContentBlock(text="small", provenance=Provenance(source_id="demo", heading_path=["Section1"])),
+            ContentBlock(block_id="b2", text="a" * 600,
+                         provenance=Provenance(source_id="demo", heading_path=["Section2"])),
+            ContentBlock(text="Section3", type=BlockType.HEADING, provenance=Provenance(source_id="demo")),
+            ContentBlock(text="b" * 600, provenance=Provenance(source_id="demo")),
+        ]
+        src = SourceRecord(source_id="demo", project_id="p", source_type="markdown", title="test", blocks=blocks)
+        chunks = build_structural_chunks([src], max_chunk_tokens=80)
+        self.assertEqual(chunks[0].heading_path, ["Section1"])
+        parts = [chunk for chunk in chunks if chunk.block_ids[0].startswith("b2-p")]
+        self.assertGreater(len(parts), 1)
+        for chunk in parts:
+            self.assertEqual(chunk.heading_path, ["Section2"])
+            self.assertEqual(chunk.provenance.heading_path, ["Section2"])
+        self.assertEqual(chunks[-1].heading_path, ["Section3"])
+
     def test_chunk_budget_includes_separators_and_keeps_tables_atomic(self) -> None:
         prov = Provenance(source_id="demo")
         blocks = [ContentBlock(text="abc", provenance=prov) for _ in range(2)]
